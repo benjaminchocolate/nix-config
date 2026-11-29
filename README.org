@@ -61,6 +61,10 @@ git ls-files | tree --fromfile --dirsfirst --noreport
 │   │   └── safari_tab_scroll.lua
 │   └── karabiner
 │       └── karabiner.json
+├── just
+│   ├── gala.just
+│   ├── hosts.just
+│   └── mac.just
 ├── modules
 │   ├── darwin
 │   │   ├── defaults.nix
