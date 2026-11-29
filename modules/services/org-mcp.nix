@@ -96,7 +96,7 @@
           '';
         };
 
-        # Commits and pushes on every change, pulls every 5 minutes. Stops on a conflict.
+        # Commits and pushes on every change, pulls every minute. Stops on a conflict.
         org-mcp-sync = lib.recursiveUpdate git {
           description = "Sync the org notes repo";
           wantedBy = [ "multi-user.target" ];
@@ -105,7 +105,7 @@
           environment = {
             GIT_SYNC_COMMAND = "${pkgs.git-sync}/bin/git-sync";
             GIT_SYNC_DIRECTORY = notes;
-            GIT_SYNC_INTERVAL = "300";
+            GIT_SYNC_INTERVAL = "60";
             GIT_SYNC_REPOSITORY = repo;
           };
           serviceConfig = {
