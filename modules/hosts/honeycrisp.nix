@@ -27,6 +27,7 @@
         links
         mpv
         neovim
+        org-sync
         packages
         secrets
         shell

@@ -44,6 +44,27 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # canvas-mcp, built from its uv.lock with uv2nix
+    canvas-mcp = {
+      url = "github:vishalsachdev/canvas-mcp";
+      flake = false;
+    };
+    pyproject-nix = {
+      url = "github:pyproject-nix/pyproject.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    uv2nix = {
+      url = "github:pyproject-nix/uv2nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.pyproject-nix.follows = "pyproject-nix";
+    };
+    pyproject-build-systems = {
+      url = "github:pyproject-nix/build-system-pkgs";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.pyproject-nix.follows = "pyproject-nix";
+      inputs.uv2nix.follows = "uv2nix";
+    };
+
     # Homebrew taps for nix-homebrew
     homebrew-emacs-plus = {
       url = "github:d12frosted/homebrew-emacs-plus";

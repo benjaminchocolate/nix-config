@@ -88,6 +88,7 @@ git ls-files | tree --fromfile --dirsfirst --noreport
 │   │   ├── git.nix
 │   │   ├── links.nix
 │   │   ├── mpv.nix
+│   │   ├── org-sync.nix
 │   │   ├── secrets.nix
 │   │   ├── sparkle.nix
 │   │   ├── ssh.nix
@@ -110,10 +111,13 @@ git ls-files | tree --fromfile --dirsfirst --noreport
 │   │   └── media.nix
 │   ├── services
 │   │   ├── caddy.nix
+│   │   ├── canvas-mcp.nix
+│   │   ├── cloudflared.nix
 │   │   ├── copyparty.nix
 │   │   ├── freshrss.nix
 │   │   ├── mcp-nixos.nix
 │   │   ├── ntfy.nix
+│   │   ├── org-mcp.nix
 │   │   ├── rsshub.nix
 │   │   └── uptermd.nix
 │   ├── neovim.nix
@@ -140,6 +144,7 @@ nix flake metadata 2>/dev/null | perl -pe 's/\e\[[0-9;]*m//g' | sed -n '/^Inputs
 #+RESULTS:
 #+begin_example
 Inputs:
+├───canvas-mcp: github:vishalsachdev/canvas-mcp/b2905fc (2026-11-27 15:54:45)
 ├───copyparty: github:9001/copyparty/5a2d8e0 (2026-11-24 00:58:40)
 │   ├───flake-utils: github:numtide/flake-utils/93a2b84 (2023-03-15 17:33:47)
 │   └───nixpkgs follows input 'nixpkgs-stable'
@@ -182,6 +187,15 @@ Inputs:
 │   └───brew-src: github:Homebrew/brew/3e47189 (2026-11-19 01:25:46)
 ├───nixpkgs: github:NixOS/nixpkgs/619c39f (2026-11-22 18:15:35)
 ├───nixpkgs-stable: github:NixOS/nixpkgs/5b31ff9 (2026-11-24 06:39:33)
-└───sops-nix: github:Mic92/sops-nix/d5abe5e (2026-11-23 22:02:25)
-    └───nixpkgs follows input 'nixpkgs'
+├───pyproject-build-systems: github:pyproject-nix/build-system-pkgs/bdbc5f8 (2026-11-07 00:47:12)
+│   ├───nixpkgs follows input 'nixpkgs'
+│   ├───pyproject-nix follows input 'pyproject-nix'
+│   └───uv2nix follows input 'uv2nix'
+├───pyproject-nix: github:pyproject-nix/pyproject.nix/d43f0e7 (2026-11-04 19:34:40)
+│   └───nixpkgs follows input 'nixpkgs'
+├───sops-nix: github:Mic92/sops-nix/d5abe5e (2026-11-23 22:02:25)
+│   └───nixpkgs follows input 'nixpkgs'
+└───uv2nix: github:pyproject-nix/uv2nix/c361746 (2026-10-29 11:19:21)
+    ├───nixpkgs follows input 'nixpkgs'
+    └───pyproject-nix follows input 'pyproject-nix'
 #+end_example

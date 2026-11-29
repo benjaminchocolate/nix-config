@@ -343,9 +343,9 @@
   ;; A missing server only prints a warning, so a language can be listed
   ;; before its server is installed globally or in a project's flake.
   (((bash-ts-mode c-ts-mode c++-ts-mode css-ts-mode go-ts-mode java-ts-mode
-     js-ts-mode json-ts-mode latex-mode lua-ts-mode nix-ts-mode python-ts-mode
-     ruby-ts-mode rust-ts-mode swift-mode tsx-ts-mode typescript-ts-mode
-     typst-ts-mode zig-mode)
+                  js-ts-mode json-ts-mode latex-mode lua-ts-mode nix-ts-mode python-ts-mode
+                  ruby-ts-mode rust-ts-mode swift-mode tsx-ts-mode typescript-ts-mode
+                  typst-ts-mode zig-mode)
     . eglot-ensure)
    (eglot-managed-mode . my/eglot-format-on-save))
   :custom
@@ -442,7 +442,7 @@
 
 ;; Before Org loads: the paths build on `org-directory', and Org reads
 ;; `org-list-allow-alphabetical' only when it loads.
-(setopt org-directory "~/Documents/Org/"
+(setopt org-directory "~/Developer/org/"
         org-default-notes-file (expand-file-name "inbox.org" org-directory)
         org-list-allow-alphabetical t
         ;; Daily page: plan at the top, log below, one page per day.

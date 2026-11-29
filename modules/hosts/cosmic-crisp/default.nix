@@ -15,11 +15,14 @@
         cosmic-crisp-disk
 
         caddy
+        canvas-mcp
+        cloudflared
         copyparty
         freshrss
         neovim
         nix
         ntfy
+        org-mcp
         rsshub
         uptermd
         mcp-nixos
