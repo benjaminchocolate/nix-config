@@ -105,4 +105,4 @@ _gala action:
     {{ if action == "test" { "darwin-rebuild build --flake .#gala" } else { error("gala only supports test") } }}
 
 _cosmic-crisp action:
-    nix run nixpkgs#nixos-rebuild -- {{ if action == "rollback" { "switch --rollback" } else { action } }} --no-reexec --flake .#cosmic-crisp --target-host {{server}} --build-host {{server}}
+    nix run .#nixos-rebuild -- {{ if action == "rollback" { "switch --rollback" } else { action } }} --no-reexec --flake .#cosmic-crisp --target-host {{server}} --build-host {{server}}

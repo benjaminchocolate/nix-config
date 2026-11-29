@@ -75,6 +75,7 @@ git ls-files | tree --fromfile --dirsfirst --noreport
 │   ├── flake
 │   │   ├── darwin-configurations.nix
 │   │   ├── dev-shell.nix
+│   │   ├── nixos-rebuild.nix
 │   │   └── systems.nix
 │   ├── home
 │   │   ├── fastfetch
