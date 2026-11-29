@@ -22,6 +22,7 @@
         ntfy
         rsshub
         uptermd
+        mcp-nixos
       ]);
 
       networking.hostName = "cosmic-crisp";
