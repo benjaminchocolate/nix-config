@@ -47,7 +47,8 @@ git ls-files | tree --fromfile --dirsfirst --noreport
 │   │   └── aerospace.toml
 │   ├── emacs
 │   │   ├── early-init.el
-│   │   └── init.el
+│   │   ├── init.el
+│   │   └── org-tags.el
 │   ├── hammerspoon
 │   │   ├── focus_after_close.lua
 │   │   ├── green_button_fill.lua

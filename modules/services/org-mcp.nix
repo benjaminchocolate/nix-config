@@ -30,6 +30,7 @@
 
         (require 'org-mcp)
         (require 'mcp-server-lib-commands) ; -Q skips the autoload for mcp-server-lib-start
+        (load "${../../config/emacs/org-tags.el}" nil t)
         (setq org-directory "${notes}/")
 
         ;; Like my Mac: every .org file is an agenda file. Rescan for new ones.

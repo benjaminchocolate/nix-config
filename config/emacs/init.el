@@ -440,6 +440,9 @@
 
 ;;; Org
 
+;; Shared with org-mcp on cosmic-crisp
+(load (expand-file-name "org-tags" user-emacs-directory) nil t)
+
 ;; Before Org loads: the paths build on `org-directory', and Org reads
 ;; `org-list-allow-alphabetical' only when it loads.
 (setopt org-directory "~/Developer/org/"
