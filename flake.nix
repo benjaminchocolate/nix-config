@@ -78,10 +78,6 @@
       url = "github:mattt/homebrew-tap";
       flake = false;
     };
-    homebrew-nikitabobko = {
-      url = "github:nikitabobko/homebrew-tap";
-      flake = false;
-    };
     homebrew-tap = {
       url = "github:benjaminchocolate/homebrew-tap";
       flake = false;

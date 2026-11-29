@@ -322,11 +322,11 @@
     "homebrew-emacs-plus": {
       "flake": false,
       "locked": {
-        "lastModified": 1795836439,
-        "narHash": "sha256-6AgTqoGUFLJcSa9H29ehKZHvqPJiY1PaEJMyD9UwOtU=",
+        "lastModified": 1795923022,
+        "narHash": "sha256-JIoRPofDj35LfMuy7uyqBsOLmgrP0eJNhLjqGoL5SAM=",
         "owner": "d12frosted",
         "repo": "homebrew-emacs-plus",
-        "rev": "f5ffec406bc77eb5c0dd626aa355b2ee408e10da",
+        "rev": "ade76f4104f3135a8a086033fa94610ac4273cc9",
         "type": "github"
       },
       "original": {
@@ -363,22 +363,6 @@
       },
       "original": {
         "owner": "mattt",
-        "repo": "homebrew-tap",
-        "type": "github"
-      }
-    },
-    "homebrew-nikitabobko": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1791286232,
-        "narHash": "sha256-Zsi4MqzCSUlx7Nfx7hkqafC4iyPAHZRDzL0xobOBNo8=",
-        "owner": "nikitabobko",
-        "repo": "homebrew-tap",
-        "rev": "086fa55e376037f28bd959a274f588c65296c1f1",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nikitabobko",
         "repo": "homebrew-tap",
         "type": "github"
       }
@@ -539,11 +523,11 @@
     },
     "nixpkgs-stable": {
       "locked": {
-        "lastModified": 1795502373,
-        "narHash": "sha256-CiSQ3/bsP5gXG2SQzOgwhqwl9MkBRhQQqJd3YmpaYL4=",
+        "lastModified": 1795745122,
+        "narHash": "sha256-Gja9/QSid9d+cZFxkfouWo1V75Sm04sSFXQ9ZpwERXs=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "5b31ff946309736077f0c4ee23bb85d0a0a1c181",
+        "rev": "2ced669bc364aaadc953d5891c0d3edb6f521a00",
         "type": "github"
       },
       "original": {
@@ -569,11 +553,11 @@
     },
     "nixpkgs_3": {
       "locked": {
-        "lastModified": 1795371335,
-        "narHash": "sha256-oa2P5WZer1A4wuhatl92JyHHEjrrOdIyuvTuI5LUi9Q=",
+        "lastModified": 1795897506,
+        "narHash": "sha256-8omOVUM/+vAkYC4l6/ahB3tEN8S4+nAvGnVrnP8Dw+Q=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "619c39f6eac5d1ed6b8f073a9414baf7034b2356",
+        "rev": "9de57ddbd4f8f6001f08020a2db0187e2e499888",
         "type": "github"
       },
       "original": {
@@ -642,7 +626,6 @@
         "homebrew-emacs-plus": "homebrew-emacs-plus",
         "homebrew-hammerspoon": "homebrew-hammerspoon",
         "homebrew-mattt": "homebrew-mattt",
-        "homebrew-nikitabobko": "homebrew-nikitabobko",
         "homebrew-tap": "homebrew-tap",
         "homebrew-y3owk1n": "homebrew-y3owk1n",
         "import-tree": "import-tree",
