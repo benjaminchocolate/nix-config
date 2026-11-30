@@ -150,8 +150,8 @@ nix flake metadata 2>/dev/null | perl -pe 's/\e\[[0-9;]*m//g' | sed -n '/^Inputs
 #+RESULTS:
 #+begin_example
 Inputs:
-├───canvas-mcp: github:vishalsachdev/canvas-mcp/b2905fc (2026-11-27 15:54:45)
-├───copyparty: github:9001/copyparty/5a2d8e0 (2026-11-24 00:58:40)
+├───canvas-mcp: github:vishalsachdev/canvas-mcp/f98b7ca (2026-11-30 14:05:56)
+├───copyparty: github:9001/copyparty/a0a2d52 (2026-11-29 20:04:19)
 │   ├───flake-utils: github:numtide/flake-utils/93a2b84 (2023-03-15 17:33:47)
 │   └───nixpkgs follows input 'nixpkgs-stable'
 ├───determinate: https://api.flakehub.com/f/pinned/DeterminateSystems/determinate/3.24.3/01a1f12b-29f0-7623-8ebb-9b32a98f9538/source.tar.gz (2026-11-19 00:14:09)
@@ -169,7 +169,7 @@ Inputs:
 │   │   ├───nixpkgs-23-11: github:NixOS/nixpkgs/a62e6ed (2024-05-31 12:45:33)
 │   │   └───nixpkgs-regression: github:NixOS/nixpkgs/215d4d0 (2022-01-24 19:20:45)
 │   └───nixpkgs: https://api.flakehub.com/f/pinned/DeterminateSystems/nixpkgs-weekly/0.1.1113206%2Brev-f4a03c008967841f2a0b3cb7c436fc6fc31671f6/01a1e7ff-6305-7ad2-bb1f-9855526cb446/source.tar.gz (2026-11-07 09:04:50)
-├───disko: github:nix-community/disko/44761d4 (2026-11-20 09:52:48)
+├───disko: github:nix-community/disko/b4b178f (2026-11-30 08:18:09)
 │   └───nixpkgs follows input 'nixpkgs-stable'
 ├───ds-store-killer: github:kawayww/ds-store-killer/054b862 (2025-12-26 05:19:07)
 │   └───nixpkgs follows input 'nixpkgs'
@@ -178,20 +178,20 @@ Inputs:
 ├───git-hooks: github:cachix/git-hooks.nix/26f3f17 (2026-11-27 01:25:16)
 │   ├───flake-compat: github:NixOS/flake-compat/5edf11c (2025-12-29 20:24:17)
 │   └───nixpkgs follows input 'nixpkgs'
-├───home-manager: github:nix-community/home-manager/5f5abf5 (2026-11-28 01:05:05)
+├───home-manager: github:nix-community/home-manager/8773bc1 (2026-11-30 16:24:01)
 │   └───nixpkgs follows input 'nixpkgs'
-├───homebrew-emacs-plus: github:d12frosted/homebrew-emacs-plus/ade76f4 (2026-11-29 03:30:22)
-├───homebrew-hammerspoon: github:Hammerspoon/homebrew-tap/aa255f0 (2026-11-26 01:31:11)
+├───homebrew-emacs-plus: github:d12frosted/homebrew-emacs-plus/76117b7 (2026-11-30 03:32:24)
+├───homebrew-hammerspoon: github:Hammerspoon/homebrew-tap/67270c3 (2026-11-30 13:56:32)
 ├───homebrew-mattt: github:mattt/homebrew-tap/5942d06 (2026-11-26 11:46:10)
 ├───homebrew-tap: github:benjaminchocolate/homebrew-tap/07afbac (2026-11-25 23:35:45)
-├───homebrew-y3owk1n: github:y3owk1n/homebrew-tap/3f869bb (2026-11-16 09:54:35)
+├───homebrew-y3owk1n: github:y3owk1n/homebrew-tap/b1ce605 (2026-11-30 14:40:57)
 ├───import-tree: github:vic/import-tree/eb1b52e (2026-09-03 20:25:10)
 ├───nix-darwin: github:nix-darwin/nix-darwin/594c680 (2026-11-27 02:53:19)
 │   └───nixpkgs follows input 'nixpkgs'
 ├───nix-homebrew: github:zhaofengli/nix-homebrew/b279e78 (2026-11-27 04:55:27)
 │   └───brew-src: github:Homebrew/brew/3e47189 (2026-11-19 01:25:46)
-├───nixpkgs: github:NixOS/nixpkgs/9de57dd (2026-11-28 20:25:06)
-├───nixpkgs-stable: github:NixOS/nixpkgs/2ced669 (2026-11-27 02:05:22)
+├───nixpkgs: github:NixOS/nixpkgs/d947996 (2026-11-29 13:33:18)
+├───nixpkgs-stable: github:NixOS/nixpkgs/9aa1957 (2026-11-29 14:46:54)
 ├───pyproject-build-systems: github:pyproject-nix/build-system-pkgs/bdbc5f8 (2026-11-07 00:47:12)
 │   ├───nixpkgs follows input 'nixpkgs'
 │   ├───pyproject-nix follows input 'pyproject-nix'
