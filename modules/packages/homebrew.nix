@@ -13,6 +13,8 @@
         "y3owk1n/homebrew-tap" = inputs.homebrew-y3owk1n;
       };
 
+      nix-homebrew.mutableTaps = false;
+
       homebrew = {
         enable = true;
         greedyCasks = true;
