@@ -14,7 +14,7 @@ rollback host:
 
 # Update flake.lock only. Nothing changes until you switch.
 update:
-    nix flake update
+    NIX_CONFIG="access-tokens = github.com=$(gh auth token)" nix flake update
 
 # Upgrade everything: Nix itself, flake inputs, Homebrew, both hosts
 upgrade:
