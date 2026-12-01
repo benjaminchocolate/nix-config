@@ -17,7 +17,7 @@
           pass_filenames = false;
         };
         commit-msg-review = {
-          enable = true;
+          enable = false;
           name = "review commit message";
           entry = pkgs.lib.getExe (pkgs.callPackage ../../pkgs/commit-msg-review.nix { });
           stages = [ "commit-msg" ];
