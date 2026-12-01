@@ -14,12 +14,12 @@
           modules = [
             "title"
             "separator"
-            "os"
+            "host"
+            "kernel"
             "uptime"
             "memory"
             "disk"
-            "battery"
-            "localip"
+            "terminal"
           ];
         };
       };
