@@ -1,4 +1,4 @@
-server := "root@104.204.70.197"
+server := "cosmic-crisp"
 
 # Apply a host's config and keep it: just switch cosmic-crisp
 switch host:

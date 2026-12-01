@@ -38,7 +38,6 @@
 
       boot = {
         loader.grub.enable = true;
-        initrd.systemd.enable = true;
         zswap = {
           enable = true;
           compressor = "zstd";
