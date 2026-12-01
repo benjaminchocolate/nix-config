@@ -14,12 +14,18 @@ rollback host:
 
 # Update flake.lock only. Nothing changes until you switch.
 update:
-    NIX_CONFIG="access-tokens = github.com=$(gh auth token)" nix flake update
+    #!/usr/bin/env bash
+    set -euo pipefail
+    # gh's token raises GitHub's rate limit; without one, update anyway
+    if token=$(gh auth token 2>/dev/null); then
+        export NIX_CONFIG="access-tokens = github.com=$token"
+    fi
+    nix flake update
 
 # Upgrade everything: Nix itself, flake inputs, Homebrew, both hosts
 upgrade:
     sudo determinate-nixd upgrade
-    nix flake update
+    @just update
     @just switch honeycrisp
     brew update
     brew upgrade --greedy
