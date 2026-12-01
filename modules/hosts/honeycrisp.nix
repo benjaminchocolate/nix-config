@@ -13,6 +13,7 @@
       nix-homebrew
       security
       shell
+      ssh
     ];
 
     home-manager.users.ben = {
@@ -36,14 +37,10 @@
         tart
       ];
 
-      dotfiles = {
-        path = "/private/etc/nix-darwin";
-        live = [
-          "aerospace"
-          "hammerspoon"
-          "karabiner"
-        ];
-      };
+      dotfiles.live = [
+        "hammerspoon"
+        "karabiner"
+      ];
 
       home.stateVersion = "26.05";
     };
