@@ -1,58 +1,76 @@
-#!/usr/bin/env sh
+#!/bin/sh
 # New Mac: curl -fsSL https://raw.githubusercontent.com/benjaminchocolate/nix-config/main/bootstrap.sh | sh
-# Other host: ... | sh -s -- <host>
-set -eu
-host="${1:-honeycrisp}"
-dest=/etc/nix-darwin
-nix=/nix/var/nix/profiles/default/bin/nix
+# Another Mac host: ... | sh -s -- <host>
+# Safe to run again after a failure: each step skips what's already done.
 
-# Prompts need a terminal; unattended runs (the gala VM) skip them
-if (exec </dev/tty) 2>/dev/null; then tty=1; else tty=; fi
+# All in a function, so sh reads the whole script before running any of it
+main() {
+  set -eu
+  host=${1:-honeycrisp}
+  repo="$HOME/Developer/nix-config"
+  nix=/nix/var/nix/profiles/default/bin/nix
 
-# 1. Determinate Nix
-if [ ! -x "$nix" ]; then
-  curl -fsSL https://install.determinate.systems/nix | sh -s -- install --no-confirm
-fi
+  # 1. Full Disk Access: the switch writes settings macOS protects.
+  # Only a terminal with it can read TCC.db.
+  if ! head -c 1 "/Library/Application Support/com.apple.TCC/TCC.db" >/dev/null 2>&1; then
+    open "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles"
+    echo "Give this terminal app Full Disk Access, let it quit and reopen, then run this again."
+    exit 1
+  fi
 
-# 2. This repo (over HTTPS: there's no SSH key yet)
-if [ ! -d "$dest/.git" ]; then
-  sudo mkdir -p "$dest"
-  sudo chown "$(id -un):staff" "$dest"
-  "$nix" run nixpkgs#git -- clone https://github.com/benjaminchocolate/nix-config.git "$dest"
-fi
+  # 2. Command Line Tools: Homebrew needs them, and they bring git
+  if ! xcode-select -p >/dev/null 2>&1; then
+    xcode-select --install 2>/dev/null || true # fails if the installer is already open
+    echo "Waiting for the Command Line Tools installer to finish..."
+    until xcode-select -p >/dev/null 2>&1; do sleep 5; done
+  fi
 
-# 3. nix-darwin refuses to overwrite files in /etc it didn't create
-for f in /etc/bashrc /etc/zshrc /etc/nix/nix.custom.conf; do
-  if [ -f "$f" ] && [ ! -L "$f" ]; then sudo mv "$f" "$f.before-nix-darwin"; fi
-done
+  # 3. Determinate Nix
+  if [ ! -x "$nix" ]; then
+    curl -fsSL https://install.determinate.systems/nix | sh -s -- install --no-confirm
+    [ -x "$nix" ] || {
+      echo "Nix didn't install. Run this again." >&2
+      exit 1
+    }
+  fi
 
-# 4. Xcode Command Line Tools: Homebrew needs them, Nix doesn't
-if ! xcode-select -p >/dev/null 2>&1; then
-  xcode-select --install
-  printf 'Finish installing the Command Line Tools, then press Enter... '
-  read -r _ < /dev/tty
-fi
+  # 4. This repo: fetch over HTTPS (no SSH key yet), push over SSH
+  if [ ! -d "$repo/.git" ]; then
+    git clone https://github.com/benjaminchocolate/nix-config.git "$repo"
+    git -C "$repo" remote set-url --push origin git@github.com:benjaminchocolate/nix-config.git
+  fi
 
-# 5. masApps fail if the App Store is signed out
-if [ -n "$tty" ]; then
+  # 5. masApps fail when the App Store is signed out
   open -a "App Store"
   printf 'Sign in to the App Store, then press Enter... '
-  read -r _ < /dev/tty
-fi
+  read -r _ </dev/tty
 
-# 6. Apple's on-device model (commit message review); the license prompt is interactive
-if [ -n "$tty" ] && command -v fm >/dev/null 2>&1; then
-  fm license --status 2>/dev/null | grep -q Agreed || sudo fm license < /dev/tty
-fi
+  # 6. Build before touching /etc, with the nix-darwin pinned in flake.lock
+  system=$("$nix" build --no-link --print-out-paths "$repo#darwinConfigurations.$host.system")
 
-# 7. First switch: installs Homebrew, apps, shell, dotfiles
-sudo "$nix" run github:nix-darwin/nix-darwin/master#darwin-rebuild -- switch --flake "$dest#$host"
+  # 7. nix-darwin won't replace /etc files it didn't make, and the Nix installer edits some
+  (cd "$system/etc" && find . ! -type d) | while IFS= read -r f; do
+    f=${f#./}
+    if [ -e "/etc/$f" ] && [ ! -L "/etc/$f" ]; then
+      sudo mv "/etc/$f" "/etc/$f.before-nix-darwin"
+    fi
+  done
 
-cat <<'DONE'
+  # 8. First switch: Homebrew, apps, settings, dotfiles
+  sudo "$system/sw/bin/darwin-rebuild" switch --flake "$repo#$host"
 
-Done. Still manual:
-  - Restore ~/.ssh/id_ed25519 and ~/.config/sops/age/keys.txt from your password manager
-  - git -C /etc/nix-darwin remote set-url origin git@github.com:benjaminchocolate/nix-config.git
-  - Approve the Karabiner and BlackHole drivers in System Settings > Privacy & Security
-  - Turn on Apple Intelligence if commit message review should work
+  cat <<'DONE'
+
+Done. Still by hand, in this order:
+  1. Restore ~/.ssh/id_ed25519 and id_ed25519.pub, then:
+       chmod 600 ~/.ssh/id_ed25519 && ssh-add --apple-use-keychain ~/.ssh/id_ed25519
+  2. Restore ~/.config/sops/age/keys.txt from your password manager
+  3. gh auth login
+  4. System Settings > Privacy & Security: allow the Karabiner, BlackHole and MOTU
+     extensions, then Accessibility and Input Monitoring for Hammerspoon, Karabiner,
+     neru and Mos. Give Ghostty Full Disk Access too.
+  5. cd ~/Developer/nix-config && direnv allow
 DONE
+}
+
+main "$@"
