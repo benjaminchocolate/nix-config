@@ -52,13 +52,11 @@ git ls-files | tree --fromfile --dirsfirst --noreport
 │   ├── hammerspoon
 │   │   ├── focus_after_close.lua
 │   │   ├── green_button_fill.lua
-│   │   ├── green_button_fill_experiment.lua
 │   │   ├── init.lua
 │   │   ├── mission_control_focus.lua
 │   │   ├── mission_control_scroll.lua
 │   │   ├── mission_control_spotlight.lua
 │   │   ├── mouse_side_buttons.lua
-│   │   ├── safari_sidebar.lua
 │   │   └── safari_tab_scroll.lua
 │   └── karabiner
 │       └── karabiner.json

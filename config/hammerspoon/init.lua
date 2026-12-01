@@ -10,11 +10,9 @@ require("mission_control_scroll")
 -- Windows
 require("focus_after_close")
 require("green_button_fill")
--- require("green_button_fill_experiment")
 
 -- Safari
 safariTabScroll = require("safari_tab_scroll")
--- require("safari_sidebar")
 
 -- Mouse
 require("mouse_side_buttons")
