@@ -41,6 +41,7 @@
         ${resetScript}
 
         ${asUser} /usr/bin/defaults -currentHost write com.apple.screensaver idleTime -int 0 # screen saver never starts
+        ${asUser} /bin/mkdir -p ${lib.escapeShellArg config.system.defaults.screencapture.location}
 
         crash="/Library/Application Support/CrashReporter/DiagnosticMessagesHistory.plist"
         /usr/bin/defaults write "$crash" AutoSubmit -bool true
