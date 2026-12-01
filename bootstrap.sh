@@ -48,16 +48,27 @@ main() {
   # 6. Build before touching /etc, with the nix-darwin pinned in flake.lock
   system=$("$nix" build --no-link --print-out-paths "$repo#darwinConfigurations.$host.system")
 
-  # 7. nix-darwin won't replace /etc files it didn't make, and the Nix installer edits some
+  # 7. nix-darwin won't replace /etc files it didn't make, and the Nix installer edits some.
+  # They go to the Trash, where a drag back to /etc restores them. Step 1 grants the access.
   (cd "$system/etc" && find . ! -type d) | while IFS= read -r f; do
     f=${f#./}
     if [ -e "/etc/$f" ] && [ ! -L "/etc/$f" ]; then
-      sudo mv "/etc/$f" "/etc/$f.before-nix-darwin"
+      trashed="$HOME/.Trash/$(basename "$f").before-nix-darwin"
+      sudo mv "/etc/$f" "$trashed"
+      sudo chown "$(id -un)" "$trashed"
     fi
   done
 
   # 8. First switch: Homebrew, apps, settings, dotfiles
   sudo "$system/sw/bin/darwin-rebuild" switch --flake "$repo#$host"
+
+  # 9. Only this script needed Terminal's access. Ghostty is the terminal from here on.
+  if [ "${TERM_PROGRAM:-}" = Apple_Terminal ]; then
+    for service in SystemPolicyAllFiles SystemPolicyAppBundles; do
+      tccutil reset "$service" com.apple.Terminal >/dev/null ||
+        echo "Remove Terminal from $service in System Settings > Privacy & Security"
+    done
+  fi
 
   cat <<'DONE'
 
