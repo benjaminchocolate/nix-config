@@ -1,19 +1,22 @@
-// Hammerspoon 2 entry point. Each require() loads one file from this directory.
-// ~/.config/Hammerspoon2 should link to config/hammerspoon in the nix-config repo:
-// edit, then reload (menu bar icon, or hs.reload() in the console). No build step.
+// Hammerspoon 2 entry point. ~/.config/Hammerspoon2 links to config/Hammerspoon2
+// in nix-config (dotfiles.live), so edits apply on reload, without a switch.
 
-// One timeout for every Accessibility call (v1 could set it per element). The macOS
-// default waits ~6 s on a hung app, longer than macOS lets an event tap callback run.
+// Every event tap and accessibility query below needs this
+if (!hs.permissions.checkAccessibility()) hs.permissions.requestAccessibility()
+
+// Applies to every accessibility call. The macOS default waits ~6 s on a hung
+// app, longer than an event tap callback is allowed to take.
 hs.accessibilityTimeout = 0.5
 
+// Modules kept in globals are reachable from the console
+
 // Mission Control
-require("./mission_control_focus.js")
 require("./mission_control_spotlight.js")
 const missionControlScroll = require("./mission_control_scroll.js")
 
 // Windows
 require("./focus_after_close.js")
-require("./green_button_fill.js")
+const greenButtonFill = require("./green_button_fill.js")
 
 // Safari
 const safariTabScroll = require("./safari_tab_scroll.js")

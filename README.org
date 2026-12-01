@@ -45,13 +45,12 @@ git ls-files | tree --fromfile --dirsfirst --noreport
 ├── config
 │   ├── Hammerspoon2
 │   │   ├── lib
-│   │   │   ├── dock.js
+│   │   │   ├── mission_control.js
 │   │   │   └── windows.js
 │   │   ├── focus_after_close.js
 │   │   ├── green_button_fill.js
 │   │   ├── init.js
 │   │   ├── jsconfig.json
-│   │   ├── mission_control_focus.js
 │   │   ├── mission_control_scroll.js
 │   │   ├── mission_control_spotlight.js
 │   │   ├── mouse_side_buttons.js

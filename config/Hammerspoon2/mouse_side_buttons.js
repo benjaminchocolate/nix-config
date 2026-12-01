@@ -1,20 +1,18 @@
-// mouse_side_buttons.js
 // Mouse side buttons -> back / forward.
-// v1 posted trackpad swipe gestures (beginSwipeLeft/Right), which Hammerspoon 2
-// can't create, so each app has to be driven some other way.
+// v1 posted trackpad swipe gestures, which Hammerspoon 2 can't create,
+// so each app has to be driven some other way.
 
 const BACK = 3
 const FORWARD = 4
 
 /**
- * Make the frontmost app go back or forward.
  * @param {"back" | "forward"} direction
  * @param {HSApplication | null} app  the frontmost app
- * @returns {boolean} true if handled (the click is swallowed), false to let the click through
+ * @returns {boolean} true to swallow the click
  */
 function navigate(direction, app) {
-  // TODO(Ben): pick what back/forward means, e.g. hs.eventtap.keyStroke(["cmd"], "[").
-  // Watch out for apps where that shortcut means something else (Ghostty, Emacs).
+  // TODO(Ben): e.g. hs.eventtap.keyStroke(["cmd"], "["), but that means
+  // something else in some apps (Ghostty splits, Emacs)
   return false
 }
 
