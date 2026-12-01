@@ -26,84 +26,85 @@
         };
 
         brews = [
-          #"cloudflare-wrangler"
-          "container"
-          #"mas"
-          "mole"
-          "opencode"
-          #"pandoc"
-          "pi-coding-agent"
-          #"python"
-          #"zls"
+          # "container"
+          # "mole"
 
           # Disabled
           # "cmake"
           # "llvm"
+          # "opencode"
+          # "pi-coding-agent"
           # "zig@0.17"
+          # "zls"
           # "zsh"
+
+          # From Nix instead
+          # "cloudflare-wrangler"
+          # "mas"
+          # "pandoc"
+          # "python"
         ];
 
         casks = [
-          "affinity"
-          "anki"
+          # "affinity"
+          # "anki"
           "antconc"
-          "audacity"
-          "beeper"
+          # "audacity"
+          # "beeper"
           "benjaminchocolate/tap/carla-app"
           "benjaminchocolate/tap/mpv-app"
-          "bitwig-studio"
+          #"bitwig-studio"
           "blackhole-2ch"
-          "blender"
+          # "blender"
           "claude"
-          "claude-code"
-          "font-ligature-symbols"
+          # "claude-code"
           "ghostty"
-          "github"
+          #"github"
           "hammerspoon"
           "hammerspoon/tap/hammerspoon2"
           "karabiner-elements"
-          "kdenlive"
-          "keyboardcleantool"
-          "kicad"
-          "ltspice"
-          "mattt/tap/imcp"
-          #"mixxx"
-          "moonlight"
+          # "kdenlive"
+          # "kicad"
+          # "ltspice"
+          #"mattt/tap/imcp"
           "mos"
-          "motu-m-series"
+          #"motu-m-series"
           "netnewswire"
-          #"nikitabobko/tap/aerospace"
-          "ob-xf"
-          "obs"
-          "solidcraft"
-          "surge-xt"
-          "syntax-highlight"
-          "tone3000"
-          "ungoogled-chromium"
-          "valhalla-supermassive"
-          "wireshark-app"
-          "y3owk1n/tap/neru"
-
-          "orcaslicer"
+          # "obs"
+          # "solidcraft"
+          #"surge-xt"
+          #"syntax-highlight"
+          #"tone3000"
+          # "y3owk1n/tap/neru"
+          "wblock"
 
           # Disabled
           # "benjaminchocolate/tap/matlab-package-manager"
           # "benjaminchocolate/tap/matlab@2026b"
           # "freecad"
+          # "keyboardcleantool"
+          # "mixxx"
+          # "moonlight"
+          # "ob-xf"
+          # "orcaslicer"
           # "touchdesigner"
+          # "ungoogled-chromium"
+          # "valhalla-supermassive"
+          # "wireshark-app"
         ];
 
         # Not pinned: the App Store always installs the latest version
         masApps = {
           Copilot = 1447330651;
-          "Customize Search Engine" = 6445840140;
-          "Microsoft Excel" = 462058435;
-          "Microsoft Word" = 462054704;
-          ScreenZen = 1541027222;
-          "SingleFile for Safari" = 6444322545;
-          Stremio = 6741710156;
-          wBlock = 6746388723;
-          Xcode = 497799835;
+          CSE = 6445840140;
+          # "Microsoft Excel" = 462058435;
+          # "Microsoft Word" = 462054704;
+          # ScreenZen = 1541027222;
+          # "SingleFile for Safari" = 6444322545;
+          # Stremio = 6741710156; # This could fail
+          # wBlock = 6746388723;
+
+          # Xcode = 497799835;
         };
       };
     };
