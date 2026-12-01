@@ -6,23 +6,21 @@
         applesauce
         aria2
         bashInteractive
-        bat
-        cheat
-        eza
-        fd
-        navi
-        ripgrep
-        rsync
-        tlrc
-        tree
-        wget
-        xdg-ninja
-        zoxide
-
-        # not sure
+        #bat
+        #cheat
+        #eza
+        #fd
         mas
-        wrangler
-        python313
+        #navi
+        python3
+        #ripgrep
+        #rsync
+        tlrc
+        #tree
+        #wget
+        #wrangler
+        #xdg-ninja
+        #zoxide
       ];
     };
 }

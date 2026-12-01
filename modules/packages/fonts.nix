@@ -4,17 +4,17 @@
     {
       fonts.fontconfig.enable = true;
       home.packages = with pkgs; [
-        _0xproto
+        # _0xproto
         atkinson-hyperlegible-mono
         atkinson-hyperlegible-next
-        fira-code
-        material-symbols
+        # fira-code
         nerd-fonts.symbols-only
         noto-fonts
         noto-fonts-cjk-sans
-        noto-fonts-monochrome-emoji
-        powerline-symbols
-        unifont
+        noto-fonts-color-emoji
+        # powerline-symbols
+
+        # unifont
       ];
     };
 }
