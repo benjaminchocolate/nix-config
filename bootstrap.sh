@@ -6,6 +6,10 @@
 # All in a function, so sh reads the whole script before running any of it
 main() {
   set -eu
+  if [ "$(id -u)" -eq 0 ]; then
+    echo "Run this as yourself, not root. It asks for sudo where it needs it." >&2
+    exit 1
+  fi
   host=${1:-honeycrisp}
   repo="$HOME/Developer/nix-config"
   nix=/nix/var/nix/profiles/default/bin/nix
@@ -14,7 +18,7 @@ main() {
   # Only a terminal with it can read TCC.db.
   if ! head -c 1 "/Library/Application Support/com.apple.TCC/TCC.db" >/dev/null 2>&1; then
     open "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles"
-    echo "Give this terminal app Full Disk Access, let it quit and reopen, then run this again."
+    echo "In Privacy & Security > Full Disk Access, turn on this terminal app, let it quit and reopen, then run this again."
     exit 1
   fi
 
@@ -49,13 +53,11 @@ main() {
   system=$("$nix" build --no-link --print-out-paths "$repo#darwinConfigurations.$host.system")
 
   # 7. nix-darwin won't replace /etc files it didn't make, and the Nix installer edits some.
-  # They go to the Trash, where a drag back to /etc restores them. Step 1 grants the access.
+  # Same suffix nix-darwin uses for the ones it recognizes.
   (cd "$system/etc" && find . ! -type d) | while IFS= read -r f; do
     f=${f#./}
     if [ -e "/etc/$f" ] && [ ! -L "/etc/$f" ]; then
-      trashed="$HOME/.Trash/$(basename "$f").before-nix-darwin"
-      sudo mv "/etc/$f" "$trashed"
-      sudo chown "$(id -un)" "$trashed"
+      sudo mv "/etc/$f" "/etc/$f.before-nix-darwin"
     fi
   done
 
@@ -72,15 +74,19 @@ main() {
 
   cat <<'DONE'
 
-Done. Still by hand, in this order:
-  1. Restore ~/.ssh/id_ed25519 and id_ed25519.pub, then:
+Done. Open Ghostty (this window has the old PATH), then by hand, in this order:
+  1. If ~/.ssh/id_ed25519 isn't restored yet:
        chmod 600 ~/.ssh/id_ed25519 && ssh-add --apple-use-keychain ~/.ssh/id_ed25519
-  2. Restore ~/.config/sops/age/keys.txt from your password manager
-  3. gh auth login
-  4. System Settings > Privacy & Security: allow the Karabiner, BlackHole and MOTU
-     extensions, then Accessibility and Input Monitoring for Hammerspoon, Karabiner,
-     neru and Mos. Give Ghostty Full Disk Access too.
-  5. cd ~/Developer/nix-config && direnv allow
+  2. git clone git@github.com:benjaminchocolate/org.git ~/Developer/org
+     git -C ~/Developer/org config --bool branch.main.sync true
+     git -C ~/Developer/org config --bool branch.main.syncNewFiles true
+  3. Restore ~/.config/sops/age/keys.txt from your password manager
+  4. gh auth login
+  5. System Settings > Privacy & Security: allow the Karabiner extension, then
+     Accessibility and Input Monitoring for Hammerspoon, Karabiner and Mos.
+     Give Ghostty Full Disk Access too.
+  6. cd ~/Developer/nix-config && direnv allow
+  7. Restart, so BlackHole loads
 DONE
 }
 
