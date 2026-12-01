@@ -5,7 +5,8 @@
 
     services.dsk = {
       enable = true;
-      paths = [ "/" ];
+      paths = [ "~" ];
+      exclude = [ "Library" ];
     };
   };
 }
