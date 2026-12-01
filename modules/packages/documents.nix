@@ -3,10 +3,10 @@
     { pkgs, ... }:
     {
       home.packages = with pkgs; [
-        #mupdf-headless
-        #qpdf
+        mupdf-headless
+        qpdf
         #texlab
-        #texliveFull
+        texliveFull
         #tinymist
         #typst
         #pandoc

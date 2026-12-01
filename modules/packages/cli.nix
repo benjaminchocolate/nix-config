@@ -6,9 +6,9 @@
         applesauce
         aria2
         bashInteractive
-        #bat
+        bat
         #cheat
-        #eza
+        eza
         #fd
         mas
         #navi
@@ -16,10 +16,10 @@
         #ripgrep
         #rsync
         tlrc
-        #tree
-        #wget
+        tree
+        wget
         #wrangler
-        #xdg-ninja
+        xdg-ninja
         #zoxide
       ];
     };
