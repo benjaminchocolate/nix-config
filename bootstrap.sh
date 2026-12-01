@@ -83,7 +83,7 @@ Done. Open Ghostty (this window has the old PATH), then by hand, in this order:
   3. Restore ~/.config/sops/age/keys.txt from your password manager
   4. gh auth login
   5. System Settings > Privacy & Security: allow the Karabiner extension, then
-     Accessibility and Input Monitoring for Hammerspoon, Karabiner and Mos.
+     Accessibility and Input Monitoring for Hammerspoon 2, Karabiner and Mos.
      Give Ghostty Full Disk Access too.
   6. cd ~/Developer/nix-config && direnv allow
   7. Restart, so BlackHole loads

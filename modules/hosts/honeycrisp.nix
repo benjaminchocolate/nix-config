@@ -7,7 +7,7 @@
     in
     {
       imports = with inputs.self.modules.darwin; [
-        #defaults
+        defaults
         ds-store-killer
         emacs
         environment
@@ -43,7 +43,7 @@
         ];
 
         dotfiles.live = [
-          "hammerspoon"
+          "Hammerspoon2"
           "karabiner"
         ];
 

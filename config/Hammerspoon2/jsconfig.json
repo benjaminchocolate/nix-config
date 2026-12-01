@@ -1,0 +1,16 @@
+{
+  // Type-checks these .js files against the definitions shipped with Hammerspoon 2.
+  // Editor (typescript-language-server) and `tsc -p jsconfig.json` only: nothing is emitted.
+  "compilerOptions": {
+    "target": "ES2025",
+    "lib": ["ES2025"],
+    "module": "commonjs",
+    "moduleDetection": "force",
+    "checkJs": true,
+    "strict": true,
+    "noEmit": true,
+    "types": []
+  },
+  "files": ["/Applications/Hammerspoon 2.app/Contents/Resources/hammerspoon.d.ts"],
+  "include": ["*.js", "lib/*.js"]
+}
