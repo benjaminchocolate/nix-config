@@ -24,6 +24,7 @@
         };
       };
 
-      programs.zsh.initContent = lib.mkOrder 1500 "fastfetch"; # last in .zshrc
+      # Last in .zshrc. Only Ghostty can draw the kitty-direct logo; Terminal.app prints garbage
+      programs.zsh.initContent = lib.mkOrder 1500 "[[ $TERM_PROGRAM == ghostty ]] && fastfetch";
     };
 }
