@@ -2,7 +2,7 @@
 {
   flake.modules.darwin.honeycrisp = {
     imports = with inputs.self.modules.darwin; [
-      defaults
+      #defaults
       ds-store-killer
       emacs
       environment
