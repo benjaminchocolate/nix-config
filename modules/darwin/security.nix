@@ -4,10 +4,10 @@
 
     networking.applicationFirewall = {
       enable = true;
-      enableStealthMode = true;
+      blockAllIncoming = false; # must stay off, or the allowlist is ignored
       allowSigned = false;
       allowSignedApp = false;
-      blockAllIncoming = false; # must stay off, or the allowlist is ignored
+      enableStealthMode = true;
     };
   };
 }

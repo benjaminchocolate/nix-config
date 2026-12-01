@@ -4,7 +4,6 @@
     let
       user = config.system.primaryUser;
       home = config.users.users.${user}.home;
-      dockIconSize = 64;
 
       # Keys deleted on every switch so macOS uses its built-in default
       resetToDefault = {
@@ -19,6 +18,10 @@
           "com.apple.mouse.scaling"
           "com.apple.scrollwheel.scaling"
           "com.apple.trackpad.scaling"
+        ];
+        "com.apple.dock" = [
+          "largesize"
+          "magnification"
         ];
       };
 
@@ -37,11 +40,11 @@
       );
     in
     {
+      # Reset-to-default deletes are off for now; put ${resetScript} back
+      # at the top of this script to turn them on.
       system.activationScripts.postActivation.text = ''
-        ${resetScript}
 
         ${asUser} /usr/bin/defaults -currentHost write com.apple.screensaver idleTime -int 0 # screen saver never starts
-        ${asUser} /bin/mkdir -p ${lib.escapeShellArg config.system.defaults.screencapture.location}
 
         crash="/Library/Application Support/CrashReporter/DiagnosticMessagesHistory.plist"
         /usr/bin/defaults write "$crash" AutoSubmit -bool true
@@ -68,19 +71,17 @@
         dock = {
           autohide = true;
           autohide-delay = 0.1; # seconds before it starts showing
-          autohide-time-modifier = 0.7; # animation length multiplier; 1.0 is normal speed
-          largesize = dockIconSize + 4;
-          magnification = true;
+          autohide-time-modifier = 0.5; # animation length multiplier; 1.0 is normal speed
           mineffect = "genie";
           orientation = "bottom";
           show-recents = false;
-          tilesize = dockIconSize;
+          tilesize = 56;
 
           showAppExposeGestureEnabled = true;
           showMissionControlGestureEnabled = true;
 
-          # Hot corners: 2 = Mission Control, 3 = Application Windows
-          wvous-bl-corner = 3;
+          # Hot corners: 2 = Mission Control, 3 = Application Windows, 11 = Launchpad (Apps)
+          wvous-bl-corner = 11;
           wvous-br-corner = 3;
           wvous-tl-corner = 2;
           wvous-tr-corner = 2;
@@ -123,7 +124,7 @@
           ShowDayOfWeek = true;
         };
 
-        universalaccess.closeViewScrollWheelToggle = true; # ⌃ + scroll to zoom; needs Full Disk Access for the terminal
+        # universalaccess.closeViewScrollWheelToggle = true; # ⌃ + scroll to zoom; needs Full Disk Access for the terminal
 
         WindowManager = {
           GloballyEnabled = false; # Stage Manager
@@ -139,6 +140,8 @@
         CustomUserPreferences = {
           NSGlobalDomain = {
             AppleActionOnDoubleClick = "Fill"; # double-clicking a title bar
+            "com.apple.mouse.linear" = true; # pointer acceleration off for mice
+            "com.apple.sound.beep.volume" = 0.6; # alert volume ~50%
             AppleIconAppearanceTintColor = "Yellow"; # folder color
             NSGlassTintAmount = 1.0; # Liquid Glass: 0 clear, 1 solid
             SLSMenuBarUseBlurredAppearance = true; # "Show menu bar background"
@@ -149,14 +152,22 @@
             NSFixedPitchFontSize = 15;
           };
 
-          "com.apple.assistant.support"."Siri Data Sharing Opt-In Status" = 2; # 2 = don't share
+          "com.apple.assistant.support" = {
+            "Search Queries Data Sharing Status" = 2; # 2 = don't share
+            "Siri Data Sharing Opt-In Status 3.0" = 2;
+            "Siri Data Sharing Opt-In Status Version" = 3;
+          };
 
           "com.apple.desktopservices" = {
             DSDontWriteNetworkStores = true;
             DSDontWriteUSBStores = true;
           };
 
-          "com.apple.finder"._FXEnableColumnAutoSizing = true;
+          # "com.apple.finder"._FXEnableColumnAutoSizing = true;
+
+          "com.apple.Spotlight".PasteboardHistoryEnabled = true; # clipboard history
+
+          "com.apple.universalaccess".showWindowTitlebarIcons = true;
 
           "com.apple.TextEdit".RichText = false;
 
@@ -166,8 +177,6 @@
             "com.apple.Safari.ContentPageGroupIdentifier.WebKit2DeveloperExtrasEnabled" = true;
             WebKitExperimentalPreferPageRenderingUpdatesNear60FPSEnabled = false;
           };
-
-          "org.hammerspoon.Hammerspoon".MJConfigFile = "~/.config/hammerspoon/init.lua";
         };
       };
     };
