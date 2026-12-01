@@ -59,8 +59,10 @@ git ls-files | tree --fromfile --dirsfirst --noreport
 │   │   ├── early-init.el
 │   │   ├── init.el
 │   │   └── org-tags.el
-│   └── karabiner
-│       └── karabiner.json
+│   ├── karabiner
+│   │   └── karabiner.json
+│   └── starship
+│       └── plain-text-symbols.toml
 ├── just
 │   ├── gala.just
 │   ├── hosts.just
