@@ -36,6 +36,10 @@
           icon: liquid-glass
         '';
 
+        # Every nixpkgs tree-sitter grammar, where early-init.el's treesit-extra-load-path looks
+        xdg.dataFile."emacs/tree-sitter".source =
+          "${pkgs.emacsPackages.treesit-grammars.with-all-grammars}/lib";
+
         launchd.agents.emacs-daemon = {
           enable = true;
           config = {
