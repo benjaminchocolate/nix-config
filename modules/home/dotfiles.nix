@@ -13,7 +13,7 @@
       options.dotfiles = {
         path = lib.mkOption {
           type = lib.types.str;
-          example = "/private/etc/nix-darwin";
+          default = "${config.home.homeDirectory}/Developer/nix-config";
           description = "Absolute path of this repo's working tree on this host.";
         };
 

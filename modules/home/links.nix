@@ -6,16 +6,10 @@
       pkgs,
       ...
     }:
-    let
-      link = config.lib.file.mkOutOfStoreSymlink;
-    in
     {
-      home.file = {
-        "Developer/nix-config".source = link config.dotfiles.path;
-      }
-      // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
+      home.file = lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
         "Developer/container".source =
-          link "${config.home.homeDirectory}/Library/Application Support/com.apple.container";
+          config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/Library/Application Support/com.apple.container";
       };
     };
 }
