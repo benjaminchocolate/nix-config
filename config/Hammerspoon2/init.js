@@ -16,7 +16,8 @@ const missionControlScroll = require("./mission_control_scroll.js")
 
 // Windows
 require("./focus_after_close.js")
-const greenButtonFill = require("./green_button_fill.js")
+// Off for now: double-click the title bar to fill instead
+// const greenButtonFill = require("./green_button_fill.js")
 
 // Safari
 const safariTabScroll = require("./safari_tab_scroll.js")
