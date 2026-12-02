@@ -1,25 +1,25 @@
-// Mouse side buttons -> back / forward.
-// v1 posted trackpad swipe gestures, which Hammerspoon 2 can't create,
-// so each app has to be driven some other way.
+// Mouse side buttons -> back / forward, as ⌘[ / ⌘].
+// v1 posted trackpad swipe gestures, which Hammerspoon 2 can't create.
 
 const BACK = 3
 const FORWARD = 4
 
-/**
- * @param {"back" | "forward"} direction
- * @param {HSApplication | null} app  the frontmost app
- * @returns {boolean} true to swallow the click
- */
-function navigate(direction, app) {
-  // TODO(Ben): e.g. hs.eventtap.keyStroke(["cmd"], "["), but that means
-  // something else in some apps (Ghostty splits, Emacs)
-  return false
-}
+// Only apps where ⌘[ / ⌘] mean back / forward. Not every com.apple.* app:
+// in Mail, Notes, Pages and Xcode they change quote level or indentation.
+const NAV_APPS = [
+  "com.apple.AppStore",
+  "com.apple.finder",
+  "com.apple.Safari",
+  "com.apple.systempreferences", // System Settings
+]
 
 hs.eventtap.addWatcher([hs.eventtap.eventTypes.otherMouseDown], (event) => {
   const button = event.buttonNumber
   if (button !== BACK && button !== FORWARD) return hs.eventtap.emit
 
-  const direction = button === BACK ? "back" : "forward"
-  return navigate(direction, hs.application.frontmost()) ? hs.eventtap.consume : hs.eventtap.emit
+  const app = hs.application.frontmost()
+  if (!app?.bundleID || !NAV_APPS.includes(app.bundleID)) return hs.eventtap.emit
+
+  hs.eventtap.keyStroke(["cmd"], button === BACK ? "[" : "]")
+  return hs.eventtap.consume
 })?.start()
