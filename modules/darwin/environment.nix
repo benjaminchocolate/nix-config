@@ -25,6 +25,11 @@
         ELECTRON_NO_UPDATER = "1";
         DISABLE_UPDATE_CHECK = "1";
 
+        # Shells. /etc/zshenv exports these before zsh reads any user file.
+        ZDOTDIR = "${xdg.config}/zsh"; # so zsh never looks in ~ (no ~/.zshenv)
+        HISTFILE = "${xdg.state}/bash_history"; # bash; zsh's .zshrc sets its own
+        SHELL_SESSIONS_DISABLE = "1"; # Terminal.app: no ~/.zsh_sessions or ~/.bash_sessions
+
         # From xdg-ninja: programs that use XDG paths only when told to.
         BUNDLE_USER_CACHE = "${xdg.cache}/bundle";
         BUNDLE_USER_CONFIG = "${xdg.config}/bundle";

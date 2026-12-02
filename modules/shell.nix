@@ -30,7 +30,6 @@
         syntaxHighlighting.enable = true;
         historySubstringSearch.enable = true;
 
-        envExtra = "SHELL_SESSIONS_DISABLE=1"; # no per-window history in ~/.zsh_sessions
         profileExtra = ''eval "$(/opt/homebrew/bin/brew shellenv)"'';
 
         shellAliases = {
@@ -38,6 +37,10 @@
           wget = "wget --hsts-file=${config.xdg.stateHome}/wget-hsts";
         };
       };
+
+      # ZDOTDIR comes from /etc/zshenv (darwin/environment.nix), so the ~/.zshenv
+      # that only points zsh at ~/.config/zsh isn't needed
+      home.file.".zshenv".enable = false;
 
       programs.zsh.initContent = ''
         scp() { print -u2 "scp is masked: use sftp (or 'command scp')"; return 1; }
