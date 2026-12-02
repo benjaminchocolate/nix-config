@@ -14,7 +14,17 @@
         enable = true;
         package = null; # macOS's /bin/zsh is the login shell
 
-        history.path = "${config.xdg.stateHome}/zsh/history";
+        history = {
+          path = "${config.xdg.stateHome}/zsh/history";
+          # Lines that look like they hold a secret are never saved.
+          # A leading space also skips saving (ignoreSpace, on by default).
+          ignorePatterns = [
+            "*_TOKEN=*"
+            "*_KEY=*"
+            "*PASSWORD*"
+            "*Bearer *"
+          ];
+        };
 
         completionInit = ''
           mkdir -p "${cache}"
