@@ -78,13 +78,10 @@
           #"benjaminchocolate/tap/matlab-package-manager"
           #"benjaminchocolate/tap/matlab@2026b"
           #"freecad"
-          #"keyboardcleantool"
           #"mixxx"
           #"moonlight"
           #"ob-xf"
-          #"orcaslicer"
           #"touchdesigner"
-          #"ungoogled-chromium"
           #"valhalla-supermassive"
           #"wireshark-app"
         ];
