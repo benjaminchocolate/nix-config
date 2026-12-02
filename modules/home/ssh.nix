@@ -15,11 +15,14 @@
           IdentityFile = "~/.ssh/id_ed25519";
           IdentitiesOnly = "yes";
         };
+        "hanfordhistory.com" = {
+          IdentityFile = "~/.ssh/id_ed25519_hhp";
+          IdentitiesOnly = "yes";
+        };
         "github.com" = {
           IdentityFile = "~/.ssh/id_ed25519";
           IdentitiesOnly = "yes";
         };
-
       };
     };
   };
@@ -33,6 +36,9 @@
       # Checked: ssh-to-age of this key matches server_cosmic-crisp in .sops.yaml
       "carpenterlab.dev".publicKey =
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIj8hYqkf79hbPomZH86G39gdsXqS4L+zMtEE/5dQ9Hj";
+      # HHP
+      "hanfordhistory.com".publicKey =
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIpZEGK+qvOUsWoA/ybfo7xMUjQP4dkiMa8q+hZasPrY";
     };
   };
 }
