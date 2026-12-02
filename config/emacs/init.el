@@ -528,6 +528,58 @@
   ((org-mode . olivetti-mode)
    (org-mode . visual-line-mode)))
 
+;;; Daemon frames
+;; One GUI frame always exists, hidden if needed: without one, clicking
+;; Emacs in the Dock shows only the menu bar.
+
+;; Client frames otherwise open behind other apps.
+(add-hook 'server-after-make-frame-hook
+          (lambda () (select-frame-set-input-focus (selected-frame))))
+
+(defvar my/reserve-frame nil
+  "The GUI frame hidden to keep the Dock icon working, until it is used again.")
+
+(defun my/last-gui-frame-p (frame)
+  "Return non-nil if FRAME is the only GUI frame left."
+  (and (eq (framep frame) 'ns)
+       (not (seq-some (lambda (f) (and (not (eq f frame)) (eq (framep f) 'ns)))
+                      (frame-list)))))
+
+(defun my/close-frame ()
+  "Close the frame, or hide Emacs if this is the last GUI frame."
+  (interactive)
+  (if (and (daemonp)
+           (my/last-gui-frame-p (selected-frame))
+           ;; A waiting client (git commit, etc.) needs the frame closed to finish.
+           (not (processp (frame-parameter nil 'client))))
+      (progn (setq my/reserve-frame (selected-frame))
+             (ns-hide-emacs t))
+    (delete-frame)))
+(keymap-global-set "s-w" #'my/close-frame)
+
+(defun my/keep-a-gui-frame (frame)
+  "Before the last GUI frame closes another way, make a hidden one to replace it."
+  (when (and (daemonp) (my/last-gui-frame-p frame))
+    (setq my/reserve-frame (make-frame `((terminal . ,(frame-terminal frame)))))
+    (run-at-time 0.1 nil #'ns-hide-emacs t)))
+(add-hook 'delete-frame-functions #'my/keep-a-gui-frame)
+
+(defun my/drop-reserve-frame ()
+  "Delete the reserve frame when a client makes a new one."
+  (when (and (frame-live-p my/reserve-frame)
+             (not (eq my/reserve-frame (selected-frame))))
+    (let ((frame my/reserve-frame))
+      (setq my/reserve-frame nil)
+      (delete-frame frame))))
+(add-hook 'server-after-make-frame-hook #'my/drop-reserve-frame)
+
+(defun my/reserve-frame-used ()
+  "Forget the reserve frame once it has focus (Dock click, Caps+E)."
+  (when (and (frame-live-p my/reserve-frame)
+             (frame-focus-state my/reserve-frame))
+    (setq my/reserve-frame nil)))
+(add-function :after after-focus-change-function #'my/reserve-frame-used)
+
 ;;; To look into
 ;; - magit and moving around
 ;; - accessibility

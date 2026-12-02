@@ -1,5 +1,26 @@
 ;;; early-init.el --- Runs before init.el and the first frame  -*- lexical-binding: t; -*-
 
+;;; Single instance
+;; Only the launchd agent may run the daemon: emacs.nix sets EMACS_LAUNCHD for it.
+(when (daemonp)
+  (if (getenv "EMACS_LAUNCHD")
+      (setenv "EMACS_LAUNCHD" nil)        ; so processes started from Emacs don't inherit it
+    (call-process "/usr/bin/osascript" nil 0 nil "-e"
+                  "display notification \"Refused a second daemon\" with title \"Emacs\"")
+    (kill-emacs 1)))
+
+;; Emacs.app opened directly is a second Emacs: hand off to the launchd daemon and quit.
+;; Full path: Emacs.app's Info.plist LSEnvironment resets PATH to the macOS default.
+(when (and (not (daemonp)) (eq initial-window-system 'ns))
+  (require 'server)
+  (unwind-protect
+      (if (server-running-p)
+          (call-process (expand-file-name "bin/emacsclient" invocation-directory)
+                        nil 0 nil "-c" "-n")
+        (call-process "/usr/bin/osascript" nil 0 nil "-e"
+                      "display notification \"Daemon not running, check launchd\" with title \"Emacs\""))
+    (kill-emacs)))
+
 ;;; Directories
 ;; This directory is a git checkout, so everything Emacs writes goes to the
 ;; XDG directories.  Set here because package.el and native compilation

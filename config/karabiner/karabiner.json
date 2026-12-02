@@ -309,7 +309,25 @@
                                     "key_code": "e",
                                     "modifiers": { "optional": ["caps_lock"] }
                                 },
-                                "to": [{ "shell_command": "[ \"$(/opt/homebrew/bin/emacsclient -e '(let ((f (seq-find (lambda (f) (eq (framep f) (quote ns))) (frame-list)))) (when f (select-frame-set-input-focus f) t))')\" = t ] || /opt/homebrew/bin/emacsclient -c -n" }],
+                                "to": [{ "shell_command": "[ \"$(/opt/homebrew/bin/emacsclient -e '(let ((f (seq-find (lambda (f) (eq (framep f) (quote ns))) (frame-list)))) (when f (select-frame-set-input-focus f) t))')\" = t ] || /opt/homebrew/bin/emacsclient -c -n || osascript -e 'display notification \"Daemon not running, check launchd\" with title \"Emacs\"'" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "caps_layer",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "e",
+                                    "modifiers": {
+                                        "mandatory": ["shift"],
+                                        "optional": ["caps_lock"]
+                                    }
+                                },
+                                "to": [{ "shell_command": "/opt/homebrew/bin/emacsclient -c -n || osascript -e 'display notification \"Daemon not running, check launchd\" with title \"Emacs\"'" }],
                                 "type": "basic"
                             },
                             {
@@ -345,14 +363,17 @@
                         ]
                     },
                     {
-                        "description": "Finder and Mail: Cmd+Q acts as Cmd+W",
+                        "description": "Apps: Cmd+Q acts as Cmd+W",
                         "manipulators": [
                             {
                                 "conditions": [
                                     {
                                         "bundle_identifiers": [
                                             "^com\\.apple\\.finder$",
-                                            "^com\\.apple\\.mail$"
+                                            "^com\\.apple\\.mail$",
+                                            "^com\\.anthropic\\.claudefordesktop$",
+                                            "^org\\.gnu\\.EmacsClient$",
+                                            "^org\\.gnu\\.Emacs$"
                                         ],
                                         "type": "frontmost_application_if"
                                     }

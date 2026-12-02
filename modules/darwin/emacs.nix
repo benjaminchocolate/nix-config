@@ -47,7 +47,9 @@
               "/opt/homebrew/bin/emacs"
               "--fg-daemon"
             ];
-            EnvironmentVariables = config.launchd.user.envVariables;
+            EnvironmentVariables = config.launchd.user.envVariables // {
+              EMACS_LAUNCHD = "1";
+            };
             KeepAlive = true;
             ProcessType = "Interactive";
             RunAtLoad = true;
