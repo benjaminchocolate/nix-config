@@ -7,6 +7,7 @@
     in
     {
       imports = with inputs.self.modules.darwin; [
+        chrony
         defaults
         ds-store-killer
         emacs

@@ -120,6 +120,7 @@ git ls-files | tree --fromfile --dirsfirst --noreport
 │   ├── services
 │   │   ├── caddy.nix
 │   │   ├── canvas-mcp.nix
+│   │   ├── chrony.nix
 │   │   ├── cloudflared.nix
 │   │   ├── copyparty.nix
 │   │   ├── freshrss.nix

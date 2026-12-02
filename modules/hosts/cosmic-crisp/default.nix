@@ -16,6 +16,7 @@
 
         caddy
         canvas-mcp
+        chrony
         cloudflared
         copyparty
         freshrss
