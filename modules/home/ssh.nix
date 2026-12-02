@@ -25,6 +25,20 @@
         };
       };
     };
+
+    # git commit signing runs ssh-keygen, which ignores ssh_config, so
+    # nothing loads the key into the agent after a reboot. Do it at login.
+    launchd.agents.ssh-add-keychain = {
+      enable = true;
+      config = {
+        ProgramArguments = [
+          "/usr/bin/ssh-add"
+          "--apple-load-keychain"
+          "-q"
+        ];
+        RunAtLoad = true;
+      };
+    };
   };
 
   # launchd jobs like git-sync can't answer the host key prompt.
