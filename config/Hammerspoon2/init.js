@@ -19,6 +19,9 @@ require("./focus_after_close.js")
 // Off for now: double-click the title bar to fill instead
 // const greenButtonFill = require("./green_button_fill.js")
 
+// Dock
+require("./dock_minimized.js")
+
 // Safari
 const safariTabScroll = require("./safari_tab_scroll.js")
 

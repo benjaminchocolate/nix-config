@@ -47,6 +47,7 @@ git ls-files | tree --fromfile --dirsfirst --noreport
 │   │   ├── lib
 │   │   │   ├── mission_control.js
 │   │   │   └── windows.js
+│   │   ├── dock_minimized.js
 │   │   ├── focus_after_close.js
 │   │   ├── green_button_fill.js
 │   │   ├── init.js
