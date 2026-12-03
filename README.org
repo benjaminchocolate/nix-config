@@ -111,6 +111,7 @@ git ls-files | tree --fromfile --dirsfirst --noreport
 │   │   ├── gala.nix
 │   │   └── honeycrisp.nix
 │   ├── packages
+│   │   ├── claude-code.nix
 │   │   ├── cli.nix
 │   │   ├── dev.nix
 │   │   ├── documents.nix
