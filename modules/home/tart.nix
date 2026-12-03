@@ -10,7 +10,13 @@
       home = "${config.xdg.dataHome}/tart";
     in
     {
-      home.packages = [ pkgs.tart ];
+      # bin/ only, so tart.app isn't linked into ~/Applications
+      home.packages = [
+        (pkgs.runCommand "tart-cli" { } ''
+          mkdir -p $out/bin
+          ln -s ${lib.getExe pkgs.tart} $out/bin/tart
+        '')
+      ];
       home.sessionVariables.TART_HOME = home;
 
       # Keep tens of GB of VMs out of Time Machine
