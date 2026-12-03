@@ -14,7 +14,13 @@
             mkdir -p $out/bin
             ln -s "/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex" $out/bin/rex
           '')
+          pkgs.atkinson-hyperlegible-mono
         ];
+
+        targets.darwin.defaults."com.superlogical.rex" = {
+          "Workspace.terminalFontName" = "Atkinson Hyperlegible Mono";
+          "Workspace.terminalFontPointSize" = 15;
+        };
 
         programs.claude-code = {
           settings = {
