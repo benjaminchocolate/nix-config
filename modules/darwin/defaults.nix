@@ -75,14 +75,14 @@
           mineffect = "genie";
           orientation = "bottom";
           show-recents = false;
-          tilesize = 56;
+          tilesize = 54;
 
           showAppExposeGestureEnabled = true;
           showMissionControlGestureEnabled = true;
 
           # Hot corners: 2 = Mission Control, 3 = Application Windows, 11 = Launchpad (Apps)
           wvous-bl-corner = 11;
-          wvous-br-corner = 3;
+          wvous-br-corner = 11;
           wvous-tl-corner = 2;
           wvous-tr-corner = 2;
         };
