@@ -35,3 +35,19 @@ clt-fix:
     sudo rm -rf /Library/Developer/CommandLineTools
     sudo softwareupdate --install "$label"
     sudo xcode-select --reset
+
+# List org.nixos launchd plists the current generation didn't build (leftovers from renames)
+audit-launchd:
+    #!/usr/bin/env bash
+    for pair in \
+      "/Library/LaunchDaemons:/run/current-system/Library/LaunchDaemons" \
+      "/Library/LaunchAgents:/run/current-system/Library/LaunchAgents" \
+      "$HOME/Library/LaunchAgents:/run/current-system/user/Library/LaunchAgents"; do
+      live=${pair%%:*}; gen=${pair#*:}
+      for f in "$live"/org.nixos.*.plist; do
+        [[ -e $f ]] || continue
+        n=$(basename "$f")
+        if [[ ! -e $gen/$n ]]; then echo "stale: $f"
+        elif ! cmp -s "$f" "$gen/$n"; then echo "changed: $f"; fi
+      done
+    done

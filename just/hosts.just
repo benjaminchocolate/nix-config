@@ -36,6 +36,7 @@ upgrade:
 # macOS has no "test", so test only builds the config
 _honeycrisp action:
     {{ if action == "test" { "darwin-rebuild build" } else if action == "rollback" { "sudo darwin-rebuild switch --rollback" } else { "sudo darwin-rebuild switch" } }} --flake .#honeycrisp
+    @{{ if action == "test" { "true" } else { "just audit-launchd" } }}
 
 # Build only: switching here would turn this Mac into the VM. Use just gala update.
 _gala action:
