@@ -17,6 +17,7 @@
         login-items
         nix
         nix-homebrew
+        rex
         security
         shell
         ssh

@@ -1,15 +1,18 @@
 {
-  flake.modules.homeManager.claude-code = {
-    programs.claude-code = {
-      enable = true;
-      settings = {
-        # Empty strings hide the Co-Authored-By trailer and the PR footer.
-        # Replaces the deprecated includeCoAuthoredBy = false.
-        attribution = {
-          commit = "";
-          pr = "";
+  flake.modules.homeManager.claude-code =
+    { config, ... }:
+    {
+      programs.claude-code = {
+        enable = true;
+        configDir = "${config.xdg.configHome}/claude";
+        settings = {
+          # Empty strings hide the Co-Authored-By trailer and the PR footer.
+          # Replaces the deprecated includeCoAuthoredBy = false.
+          attribution = {
+            commit = "";
+            pr = "";
+          };
         };
       };
     };
-  };
 }
