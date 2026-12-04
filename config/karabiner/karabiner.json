@@ -373,7 +373,8 @@
                                             "^com\\.apple\\.mail$",
                                             "^com\\.anthropic\\.claudefordesktop$",
                                             "^org\\.gnu\\.EmacsClient$",
-                                            "^org\\.gnu\\.Emacs$"
+                                            "^org\\.gnu\\.Emacs$",
+                                            "^com\\.superlogical\\.rex$"
                                         ],
                                         "type": "frontmost_application_if"
                                     }
