@@ -77,7 +77,12 @@
       };
 
       sops = {
-        defaultSopsFile = ../../../secrets/cosmic-crisp.yaml;
+        defaultSopsFile = "${inputs.nix-secrets}/cosmic-crisp.yaml";
+        age = {
+          # Post-quantum key. An SSH host key can't be converted into one.
+          keyFile = "/var/lib/sops-nix/key.txt";
+          sshKeyPaths = [ ];
+        };
         secrets.root-password.neededForUsers = true;
       };
 

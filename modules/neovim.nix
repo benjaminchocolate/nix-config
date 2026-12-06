@@ -12,6 +12,8 @@
 
     # Editing secrets: no swap file, no saved history or registers
     home.sessionVariables.SOPS_EDITOR = "nvim -n -i NONE";
+    # The age key lives in the Keychain, not in a file any process can read
+    home.sessionVariables.SOPS_AGE_KEY_CMD = "security find-generic-password -s sops-age-key -w";
   };
 
   flake.modules.nixos.neovim = {

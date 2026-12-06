@@ -34,6 +34,11 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Private, and fetched on this Mac at eval time, so the server needs no GitHub access
+    nix-secrets = {
+      url = "git+ssh://git@github.com/benjaminchocolate/nix-secrets.git";
+      flake = false;
+    };
 
     copyparty = {
       url = "github:9001/copyparty";
