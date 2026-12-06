@@ -20,6 +20,7 @@
         targets.darwin.defaults."com.superlogical.rex" = {
           "Workspace.terminalFontName" = "Atkinson Hyperlegible Mono";
           "Workspace.terminalFontPointSize" = 15;
+          "Workspace.showsWindowOnLaunch" = false; # login-apps starts it in the background
         };
 
         programs.claude-code = {

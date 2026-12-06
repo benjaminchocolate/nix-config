@@ -7,6 +7,7 @@
         "Mos"
         "Mail"
         "Claude"
+        "Rex"
       ];
     in
     {
