@@ -31,6 +31,7 @@
         SHELL_SESSIONS_DISABLE = "1"; # Terminal.app: no ~/.zsh_sessions or ~/.bash_sessions
 
         # From xdg-ninja: programs that use XDG paths only when told to.
+        CLAUDE_CONFIG_DIR = "${xdg.config}/claude"; # matches programs.claude-code.configDir
         BUNDLE_USER_CACHE = "${xdg.cache}/bundle";
         BUNDLE_USER_CONFIG = "${xdg.config}/bundle";
         BUNDLE_USER_PLUGIN = "${xdg.data}/bundle";
