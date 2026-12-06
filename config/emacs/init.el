@@ -342,10 +342,10 @@
   :hook
   ;; A missing server only prints a warning, so a language can be listed
   ;; before its server is installed globally or in a project's flake.
-  (((bash-ts-mode c-ts-mode c++-ts-mode css-ts-mode go-ts-mode java-ts-mode
-                  js-ts-mode json-ts-mode latex-mode lua-ts-mode nix-ts-mode python-ts-mode
-                  ruby-ts-mode rust-ts-mode swift-mode tsx-ts-mode typescript-ts-mode
-                  typst-ts-mode zig-mode)
+  (((bash-ts-mode c-ts-mode c++-ts-mode css-ts-mode go-ts-mode html-ts-mode
+                  java-ts-mode js-ts-mode json-ts-mode latex-mode lua-ts-mode nix-ts-mode
+                  python-ts-mode ruby-ts-mode rust-ts-mode swift-mode tsx-ts-mode
+                  typescript-ts-mode typst-ts-mode zig-mode)
     . eglot-ensure)
    (eglot-managed-mode . my/eglot-format-on-save))
   :custom

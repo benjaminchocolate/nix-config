@@ -16,6 +16,7 @@
         sops
         uv
         vscode-langservers-extracted
+        typescript-language-server
       ];
     };
 }
