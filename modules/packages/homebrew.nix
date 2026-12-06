@@ -26,7 +26,6 @@
         };
 
         brews = [
-          # "container"
           # "mole"
 
           # Disabled
@@ -60,7 +59,7 @@
           #"blender"
           "claude"
           #"claude-code"
-          "ghostty"
+          #"ghostty"
           #"github"
           "hammerspoon/tap/hammerspoon2"
           "karabiner-elements"

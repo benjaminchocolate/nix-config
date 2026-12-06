@@ -31,9 +31,8 @@
           dotfiles
           dtui
           fastfetch
-          ghostty
+          #ghostty
           git
-          links
           mpv
           neovim
           org-sync
