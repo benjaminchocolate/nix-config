@@ -17,6 +17,7 @@
         wget
         #wrangler
         xdg-ninja
+        _7zz-rar
       ];
     };
 }
