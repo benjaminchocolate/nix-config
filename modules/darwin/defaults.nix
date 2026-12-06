@@ -179,5 +179,22 @@
           };
         };
       };
+
+      # Picking a folder in the ⌘⇧5 menu saves it as the new default; this puts it back after each saved screenshot.
+      # Add -count to mdfind if the existing screenshots get into the thousands: it prints one count at startup instead of one line per file.
+      launchd.user.agents.screenshot-target-reset.serviceConfig = {
+        KeepAlive = true;
+        ProgramArguments = [
+          "/bin/sh"
+          "-c"
+          ''
+            /usr/bin/mdfind -live 'kMDItemIsScreenCapture == 1' | while read -r _; do
+              if [ "$(/usr/bin/defaults read com.apple.screencapture target 2>/dev/null)" != clipboard ]; then
+                /usr/bin/defaults write com.apple.screencapture target clipboard
+              fi
+            done
+          ''
+        ];
+      };
     };
 }
