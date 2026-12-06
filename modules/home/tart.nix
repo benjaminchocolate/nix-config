@@ -16,6 +16,7 @@
           mkdir -p $out/bin
           ln -s ${lib.getExe pkgs.tart} $out/bin/tart
         '')
+        pkgs.softnet
       ];
       home.sessionVariables.TART_HOME = home;
 
