@@ -47,6 +47,7 @@
         dotfiles.live = [
           "Hammerspoon2"
           "karabiner"
+          "rex"
         ];
 
         home.stateVersion = "26.05";

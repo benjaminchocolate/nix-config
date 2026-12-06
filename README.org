@@ -62,6 +62,10 @@ git ls-files | tree --fromfile --dirsfirst --noreport
 │   │   └── org-tags.el
 │   ├── karabiner
 │   │   └── karabiner.json
+│   ├── rex
+│   │   └── themes
+│   │       ├── Clear Dark
+│   │       └── Clear Light
 │   └── starship
 │       └── plain-text-symbols.toml
 ├── just
