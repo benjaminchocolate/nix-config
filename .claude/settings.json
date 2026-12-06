@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(just check)",
+      "Bash(just --list)",
+      "Bash(nix eval *)",
+      "Bash(nix flake metadata*)",
+      "Bash(nix flake show*)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)"
+    ],
+    "ask": [
+      "Bash(just switch*)",
+      "Bash(just test*)",
+      "Bash(just rollback*)",
+      "Bash(just upgrade*)",
+      "Bash(just gala*)",
+      "Bash(just compress*)",
+      "Bash(just clt-fix*)",
+      "Bash(just _*)",
+      "Bash(darwin-rebuild*)",
+      "Bash(nixos-rebuild*)",
+      "Bash(nix run *nixos-rebuild*)",
+      "Bash(determinate-nixd*)",
+      "Bash(sudo *)",
+      "Bash(brew *)",
+      "Bash(launchctl *)",
+      "Bash(tart *)",
+      "Bash(ssh *)",
+      "Bash(scp *)"
+    ]
+  }
+}

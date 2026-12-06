@@ -139,6 +139,7 @@ git ls-files | tree --fromfile --dirsfirst --noreport
 │   └── update-readme.nix
 ├── secrets
 │   └── cosmic-crisp.yaml
+├── CLAUDE.md
 ├── LICENSE
 ├── NOTICE
 ├── README.org

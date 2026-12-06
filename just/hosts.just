@@ -1,5 +1,29 @@
 server := "cosmic-crisp"
 
+# Evaluate every host without building or touching any machine
+check:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    # Flakes only see tracked files, so a new module does nothing until it's added
+    untracked=$(git ls-files --others --exclude-standard -- modules pkgs config secrets)
+    if [[ -n $untracked ]]; then
+      echo "Untracked, so the flake ignores them (git add to include):"
+      sed 's/^/  /' <<<"$untracked"
+    fi
+    status=0
+    for kind in darwinConfigurations nixosConfigurations; do
+      hosts=$(nix eval --raw ".#$kind" --apply 'h: toString (builtins.attrNames h)' 2>/dev/null)
+      for host in $hosts; do
+        if nix eval --raw ".#$kind.$host.config.system.build.toplevel.drvPath" >/dev/null; then
+          echo "ok    $host"
+        else
+          echo "FAIL  $host"
+          status=1
+        fi
+      done
+    done
+    exit $status
+
 # Apply a host's config and keep it: just switch cosmic-crisp
 switch host:
     @just _{{host}} switch
