@@ -21,7 +21,7 @@
         onActivation = {
           autoUpdate = false; # `just upgrade` updates Homebrew
           upgrade = false;
-          cleanup = "uninstall"; # --zap?
+          cleanup = "zap";
           extraEnv.XDG_CONFIG_HOME = "${home}/.config"; # brew reads its trust list from here
         };
 
@@ -49,10 +49,14 @@
           "antconc"
           #"audacity"
           #"beeper"
+          "lulu"
           "benjaminchocolate/tap/carla-app"
           "benjaminchocolate/tap/mpv-app"
           "bitwig-studio"
           "blackhole-2ch"
+          "tdr-nova"
+          "youlean-loudness-meter"
+          "reaper"
           #"blender"
           "claude"
           #"claude-code"
