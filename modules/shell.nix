@@ -54,6 +54,10 @@
 
       programs.zsh.initContent = ''
         scp() { print -u2 "scp is masked: use sftp (or 'command scp')"; return 1; }
+
+        # `nixu run nixpkgs#x`: flakes evaluate purely, so allowing unfree needs the
+        # env var plus --impure, which must come after the subcommand
+        nixu() { NIXPKGS_ALLOW_UNFREE=1 nix "$1" --impure "''${@:2}"; }
       '';
 
       home.shellAliases.cat = "bat --paging=never";
