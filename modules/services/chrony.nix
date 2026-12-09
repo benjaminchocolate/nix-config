@@ -1,5 +1,5 @@
 let
-  # shared by both classes; all support NTS. NixOS treats any name containing "pool" as a pool
+  # Shared by both classes; all support NTS. NixOS treats any name containing "pool" as a pool
   servers = [
     "time.cloudflare.com"
     "nts.netnod.se"
@@ -26,7 +26,7 @@ in
 
   # nix-darwin has no chrony module, so this is a hand-written launchd daemon
   flake.modules.darwin.chrony =
-    { pkgs, lib, ... }:
+    { lib, pkgs, ... }:
     let
       stateDir = "/var/db/chrony";
 

@@ -20,21 +20,23 @@
         cloudflared
         copyparty
         freshrss
+        mcp-nixos
         neovim
         nix
         ntfy
         org-mcp
         rsshub
         uptermd
-        mcp-nixos
       ]);
 
       networking.hostName = "cosmic-crisp";
 
       hardware.facter = {
         reportPath = ./facter.json;
-        detected.graphics.enable = false;
-        detected.dhcp.enable = false; # static address below
+        detected = {
+          dhcp.enable = false; # static address below
+          graphics.enable = false;
+        };
       };
 
       boot = {

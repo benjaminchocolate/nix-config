@@ -41,7 +41,7 @@
     };
   };
 
-  # launchd jobs like git-sync can't answer the host key prompt.
+  # launchd jobs like git-sync can't answer the host key prompt
   flake.modules.darwin.ssh = {
     programs.ssh.knownHosts = {
       # From https://api.github.com/meta
@@ -50,7 +50,6 @@
       # Checked: ssh-to-age of this key matches server_cosmic-crisp in .sops.yaml
       "carpenterlab.dev".publicKey =
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIj8hYqkf79hbPomZH86G39gdsXqS4L+zMtEE/5dQ9Hj";
-      # HHP
       "hanfordhistory.com".publicKey =
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIpZEGK+qvOUsWoA/ybfo7xMUjQP4dkiMa8q+hZasPrY";
     };

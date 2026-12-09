@@ -6,7 +6,7 @@
     home-manager = {
       useGlobalPkgs = true;
       useUserPackages = true;
-      backupFileExtension = "backup"; # why stray *.backup files appear
+      backupFileExtension = "backup"; # a file in the way of a home-manager link is moved to <name>.backup
     };
   };
 }

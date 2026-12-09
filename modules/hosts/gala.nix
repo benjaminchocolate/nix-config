@@ -33,15 +33,17 @@
           home.stateVersion = "26.05";
         };
 
+      nixpkgs.hostPlatform = "aarch64-darwin";
+
       networking = {
         hostName = "gala";
         localHostName = "gala";
         computerName = "Gala";
       };
 
-      nixpkgs.hostPlatform = "aarch64-darwin";
       system.primaryUser = "admin";
       users.users.${user}.home = "/Users/${user}";
+
       system.stateVersion = 7;
     };
 

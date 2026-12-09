@@ -4,12 +4,12 @@
     {
       home.packages = with pkgs; [
         mupdf-headless
+        # pandoc
         qpdf
-        #texlab
+        # texlab
         texliveFull
-        #tinymist
-        #typst
-        #pandoc
+        # tinymist
+        # typst
       ];
     };
 }

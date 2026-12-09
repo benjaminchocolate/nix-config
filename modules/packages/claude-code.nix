@@ -18,7 +18,7 @@
             commit = "";
             pr = "";
           };
-          # Temporary: classic renderer until fullscreen scrolling works for me.
+          # Temporary: classic renderer until fullscreen scrolling works for me
           tui = "default";
         };
       };

@@ -43,7 +43,6 @@
       # Reset-to-default deletes are off for now; put ${resetScript} back
       # at the top of this script to turn them on.
       system.activationScripts.postActivation.text = ''
-
         ${asUser} /usr/bin/defaults -currentHost write com.apple.screensaver idleTime -int 0 # screen saver never starts
 
         crash="/Library/Application Support/CrashReporter/DiagnosticMessagesHistory.plist"

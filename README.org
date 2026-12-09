@@ -98,7 +98,6 @@ git ls-files | tree --fromfile --dirsfirst --noreport
 │   │   ├── dtui.nix
 │   │   ├── ghostty.nix
 │   │   ├── git.nix
-│   │   ├── links.nix
 │   │   ├── mpv.nix
 │   │   ├── org-sync.nix
 │   │   ├── secrets.nix

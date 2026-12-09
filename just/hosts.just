@@ -42,7 +42,7 @@ update:
     set -euo pipefail
     # gh's token raises GitHub's rate limit; without one, update anyway
     if token=$(gh auth token 2>/dev/null); then
-        export NIX_CONFIG="access-tokens = github.com=$token"
+      export NIX_CONFIG="access-tokens = github.com=$token"
     fi
     nix flake update
 

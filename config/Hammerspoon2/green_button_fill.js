@@ -12,7 +12,7 @@ const ZOOM_ACTION = "AXZoomWindow"
 
 /** @type {HSAXElement | null} */
 let zoomTarget = null // green button whose click is being swallowed
-let altClick = false  // fallback for a button without ZOOM_ACTION: fake ⌥ after all
+let altClick = false // fallback for a button without ZOOM_ACTION: fake ⌥ after all
 
 /** @param {...any} values */
 function log(...values) {

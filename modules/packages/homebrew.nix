@@ -25,14 +25,10 @@
           extraEnv.XDG_CONFIG_HOME = "${home}/.config"; # brew reads its trust list from here
         };
 
-        # add claude repo cleanup
-
         brews = [
-          # "mole"
-
-          # Disabled
           # "cmake"
           # "llvm"
+          # "mole"
           # "opencode"
           # "pi-coding-agent"
           # "zig@0.17"
@@ -40,77 +36,68 @@
           # "zsh"
 
           # From Nix instead
-          #"cloudflare-wrangler"
-          #"pandoc"
+          # "cloudflare-wrangler"
+          # "pandoc"
         ];
 
         casks = [
-          #"affinity"
-          #"anki"
+          # "affinity"
+          # "anki"
           "antconc"
-          #"audacity"
-          #"beeper"
-          "lulu"
+          # "audacity"
+          # "beeper"
           "benjaminchocolate/tap/carla-app"
+          # "benjaminchocolate/tap/matlab-package-manager"
+          # "benjaminchocolate/tap/matlab@2026b"
           "benjaminchocolate/tap/mpv-app"
           "bitwig-studio"
           "blackhole-2ch"
-          "tdr-nova"
-          "youlean-loudness-meter"
-          "reaper"
-          #"blender"
+          # "blender"
           "claude"
-          #"claude-code"
-          #"ghostty"
-          #"github"
+          # "claude-code"
+          # "freecad"
+          # "ghostty"
+          # "github"
           "hammerspoon/tap/hammerspoon2"
           "karabiner-elements"
-          #"kdenlive"
-          #"kicad"
-          #"ltspice"
+          # "kdenlive"
+          # "kicad"
+          # "ltspice"
+          "lulu"
           "mattt/tap/imcp"
+          # "mixxx"
+          # "moonlight"
           "mos"
           "motu-m-series"
           "netnewswire"
-          "obs"
-          #"solidcraft"
-          "surge-xt"
           "ob-xf"
-          #"syntax-highlight"
+          "obs"
+          "reaper"
+          # "solidcraft"
+          "surge-xt"
+          # "syntax-highlight"
+          "tdr-nova"
           "tone3000"
-          #"y3owk1n/tap/neru"
-
+          # "touchdesigner"
           "ungoogled-chromium"
-
-          # Disabled
-          #"benjaminchocolate/tap/matlab-package-manager"
-          #"benjaminchocolate/tap/matlab@2026b"
-          #"freecad"
-          #"mixxx"
-          #"moonlight"
-          #"ob-xf"
-          #"touchdesigner"
-          #"valhalla-supermassive"
-          #"wireshark-app"
+          # "valhalla-supermassive"
+          # "wireshark-app"
+          # "y3owk1n/tap/neru"
+          "youlean-loudness-meter"
         ];
 
         # Not pinned: the App Store always installs the latest version
         masApps = {
-          #Copilot = 1447330651;
-          #CSE = 6445840140;
-          #"Microsoft Excel" = 462058435;
-          #"Microsoft Word" = 462054704;
-          #ScreenZen = 1541027222;
-          #"SingleFile for Safari" = 6444322545;
-          #Stremio = 6741710156; # This could fail
-          #wBlock = 6746388723;
-          #Xcode = 497799835;
           Copilot = 1447330651;
           CSE = 6445840140;
           Looq = 6760281430;
           "Microsoft Excel" = 462058435;
           "Microsoft Word" = 462054704;
+          # ScreenZen = 1541027222;
+          # "SingleFile for Safari" = 6444322545;
+          # Stremio = 6741710156;
           wBlock = 6746388723;
+          # Xcode = 497799835;
         };
       };
     };

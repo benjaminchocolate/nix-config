@@ -2,8 +2,8 @@
   flake.modules.homeManager.shell =
     {
       config,
-      pkgs,
       lib,
+      pkgs,
       ...
     }:
     let

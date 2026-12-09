@@ -7,7 +7,7 @@
       mpv = "io.mpv";
       quicktime = "com.apple.QuickTimePlayerX";
 
-      # UTI = bundle ID. A file's UTI: mdls -name kMDItemContentType <file>
+      # UTI -> app bundle ID. Find a file's UTI with: mdls -name kMDItemContentType <file>
       handlers = {
         # Audio
         "com.apple.m4a-audio" = quicktime;

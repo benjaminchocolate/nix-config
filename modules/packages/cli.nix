@@ -3,21 +3,21 @@
     { pkgs, ... }:
     {
       home.packages = with pkgs; [
+        _7zz-rar
         applesauce
         aria2
         bashInteractive
-        #cheat
-        #fd
+        # cheat
+        # fd
         mas
-        #navi
+        # navi
         python3
-        #rsync
+        # rsync
         tlrc
         tree
         wget
-        #wrangler
+        # wrangler
         xdg-ninja
-        _7zz-rar
       ];
     };
 }
