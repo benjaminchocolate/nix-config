@@ -44,7 +44,7 @@
         # keep-sorted start sticky_comments=no case=no by_regex=['\w.*']
         # "affinity"
         # "anki"
-        "antconc"
+        # "antconc"
         # "audacity"
         # "beeper"
         "benjaminchocolate/tap/carla-app"
