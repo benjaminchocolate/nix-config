@@ -24,10 +24,10 @@ gala action="shell":
     sudo "$system/sw/bin/darwin-rebuild" switch --flake "$repo#gala"
     EOF
     )
-    case {{action}} in
+    case {{ action }} in
       build)
-        tart pull {{image}}
-        tart clone {{image}} gala
+        tart pull {{ image }}
+        tart clone {{ image }} gala
         up gala
         tart exec gala sh -c "$setup"
         tart stop gala ;;

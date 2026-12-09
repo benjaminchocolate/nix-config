@@ -1,12 +1,11 @@
 {
   # Official Homebrew, not nix-homebrew: contributing needs a mutable brew and taps
-  flake.modules.darwin.homebrew-dev =
-    { pkgs, ... }:
-    {
-      environment.systemPath = [ "/opt/homebrew/bin" ];
-      environment.variables.HOMEBREW_DEVELOPER = "1";
+  flake.modules.darwin.homebrew-dev = {pkgs, ...}: {
+    environment = {
+      systemPath = ["/opt/homebrew/bin"];
+      variables.HOMEBREW_DEVELOPER = "1";
 
-      environment.systemPackages = [
+      systemPackages = [
         pkgs.gh
         (pkgs.writeShellApplication {
           name = "brew-dev-setup";
@@ -35,4 +34,5 @@
         })
       ];
     };
+  };
 }

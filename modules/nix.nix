@@ -1,8 +1,7 @@
-{ inputs, ... }:
-{
+{inputs, ...}: {
   flake.modules.darwin.nix = {
     # Also turns off nix-darwin's own Nix management (nix.enable = false)
-    imports = [ inputs.determinate.darwinModules.default ];
+    imports = [inputs.determinate.darwinModules.default];
 
     # Written to /etc/nix/nix.custom.conf. No GC setting: Determinate Nixd collects
     # garbage on its own, and a second collector would fight it.
@@ -16,7 +15,7 @@
   };
 
   flake.modules.nixos.nix = {
-    imports = [ inputs.determinate.nixosModules.default ];
+    imports = [inputs.determinate.nixosModules.default];
 
     # Determinate Nixd handles GC here too
     nix.settings = {

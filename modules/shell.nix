@@ -1,16 +1,14 @@
 {
-  flake.modules.homeManager.shell =
-    {
-      config,
-      lib,
-      pkgs,
-      ...
-    }:
-    let
-      cache = "${config.xdg.cacheHome}/zsh";
-    in
-    {
-      programs.zsh = {
+  flake.modules.homeManager.shell = {
+    config,
+    lib,
+    pkgs,
+    ...
+  }: let
+    cache = "${config.xdg.cacheHome}/zsh";
+  in {
+    programs = {
+      zsh = {
         enable = true;
         package = null; # macOS's /bin/zsh is the login shell
 
@@ -35,7 +33,7 @@
           zstyle ':completion:*' menu select
         '';
 
-        setOptions = [ "INTERACTIVE_COMMENTS" ];
+        setOptions = ["INTERACTIVE_COMMENTS"];
         autosuggestion.enable = true;
         syntaxHighlighting.enable = true;
         historySubstringSearch.enable = true;
@@ -46,37 +44,32 @@
           python = "python3";
           wget = "wget --hsts-file=${config.xdg.stateHome}/wget-hsts";
         };
+
+        initContent = ''
+          scp() { print -u2 "scp is masked: use sftp (or 'command scp')"; return 1; }
+
+          # `nixu run nixpkgs#x`: flakes evaluate purely, so allowing unfree needs the
+          # env var plus --impure, which must come after the subcommand
+          nixu() { NIXPKGS_ALLOW_UNFREE=1 nix "$1" --impure "''${@:2}"; }
+        '';
       };
 
-      # ZDOTDIR comes from /etc/zshenv (darwin/environment.nix), so the ~/.zshenv
-      # that only points zsh at ~/.config/zsh isn't needed
-      home.file.".zshenv".enable = false;
-
-      programs.zsh.initContent = ''
-        scp() { print -u2 "scp is masked: use sftp (or 'command scp')"; return 1; }
-
-        # `nixu run nixpkgs#x`: flakes evaluate purely, so allowing unfree needs the
-        # env var plus --impure, which must come after the subcommand
-        nixu() { NIXPKGS_ALLOW_UNFREE=1 nix "$1" --impure "''${@:2}"; }
-      '';
-
-      home.shellAliases.cat = "bat --paging=never";
-      programs.bat.enable = true;
+      bat.enable = true; # cat is an alias for it, below
 
       # Its zsh integration adds ls, ll, la, lt and lla
-      programs.eza = {
+      eza = {
         enable = true;
         git = true;
         icons = "auto";
       };
 
-      programs.fd = {
+      fd = {
         enable = true;
         hidden = true;
-        ignores = [ ".git/" ];
+        ignores = [".git/"];
       };
 
-      programs.ripgrep = {
+      ripgrep = {
         enable = true;
         arguments = [
           "--glob=!.git/"
@@ -85,13 +78,21 @@
         ];
       };
 
-      programs.starship = {
+      starship = {
         enable = true;
         settings = lib.importTOML ../config/starship/plain-text-symbols.toml;
       };
-
-      home.packages = [ pkgs.zsh-completions ];
     };
+
+    home = {
+      # ZDOTDIR comes from /etc/zshenv (darwin/environment.nix), so the ~/.zshenv
+      # that only points zsh at ~/.config/zsh isn't needed
+      file.".zshenv".enable = false;
+
+      shellAliases.cat = "bat --paging=never";
+      packages = [pkgs.zsh-completions];
+    };
+  };
 
   # /etc/zshrc would repeat what Home Manager's .zshrc already does
   flake.modules.darwin.shell = {

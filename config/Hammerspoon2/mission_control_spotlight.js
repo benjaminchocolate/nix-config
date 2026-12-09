@@ -18,16 +18,21 @@ function modsAreExactly(flags, wanted) {
   return held.length === wanted.length && wanted.every((mod) => held.includes(mod))
 }
 
-hs.eventtap.addWatcher([hs.eventtap.eventTypes.keyDown], (event) => {
-  if (event.keyCode !== hs.keycodes.map[SPOTLIGHT_KEY]
-      || !modsAreExactly(event.flags, SPOTLIGHT_MODS)
-      || !missionControlOpen()) {
-    return hs.eventtap.emit
-  }
+hs.eventtap
+  .addWatcher([hs.eventtap.eventTypes.keyDown], (event) => {
+    if (
+      event.keyCode !== hs.keycodes.map[SPOTLIGHT_KEY] ||
+      !modsAreExactly(event.flags, SPOTLIGHT_MODS) ||
+      !missionControlOpen()
+    ) {
+      return hs.eventtap.emit
+    }
 
-  // Spotlight can't open over Mission Control; this resolves once it's gone
-  hs.screen.closeMissionControl()
-    .then(() => hs.eventtap.keyStroke(SPOTLIGHT_MODS, SPOTLIGHT_KEY))
-    .catch((err) => console.error("mission_control_spotlight:", err))
-  return hs.eventtap.consume
-})?.start()
+    // Spotlight can't open over Mission Control; this resolves once it's gone
+    hs.screen
+      .closeMissionControl()
+      .then(() => hs.eventtap.keyStroke(SPOTLIGHT_MODS, SPOTLIGHT_KEY))
+      .catch((err) => console.error("mission_control_spotlight:", err))
+    return hs.eventtap.consume
+  })
+  ?.start()

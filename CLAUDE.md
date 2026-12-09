@@ -31,6 +31,6 @@ Nix configuration for my Macs (nix-darwin) and Linux machines (NixOS) on Determi
 - Before you propose SSH, firewall, network or user changes on cosmic-crisp, think about lockout. If a change can lock me out, say how I get back in.
 - Secrets are encrypted with sops (`secrets/`, keys in `.sops.yaml`). You cannot decrypt them, and you must never write plaintext secrets into the repo. To add a secret, tell me what to put in the file and reference it with `config.sops.secrets.<name>`.
 - Do not hand-edit the `#+RESULTS:` blocks in `README.org`. The pre-commit hook regenerates them.
-- Pre-commit runs gitleaks and nixfmt. Format with `nix fmt`.
+- Pre-commit runs gitleaks, statix and treefmt (alejandra for Nix, plus shfmt, just, biome, taplo, yamlfmt and keep-sorted). Format everything with `nix fmt`. To keep a new list sorted, copy the keep-sorted marker comments from an existing list.
 - Comments explain *why*, briefly, as in the existing files.
 - When I ask for a commit, make one. Do not commit otherwise. Messages are short and imperative, with no body unless needed: `Set up chrony`, `Update macOS defaults`.

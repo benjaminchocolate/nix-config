@@ -13,13 +13,15 @@ const NAV_APPS = [
   "com.apple.systempreferences", // System Settings
 ]
 
-hs.eventtap.addWatcher([hs.eventtap.eventTypes.otherMouseDown], (event) => {
-  const button = event.buttonNumber
-  if (button !== BACK && button !== FORWARD) return hs.eventtap.emit
+hs.eventtap
+  .addWatcher([hs.eventtap.eventTypes.otherMouseDown], (event) => {
+    const button = event.buttonNumber
+    if (button !== BACK && button !== FORWARD) return hs.eventtap.emit
 
-  const app = hs.application.frontmost()
-  if (!app?.bundleID || !NAV_APPS.includes(app.bundleID)) return hs.eventtap.emit
+    const app = hs.application.frontmost()
+    if (!app?.bundleID || !NAV_APPS.includes(app.bundleID)) return hs.eventtap.emit
 
-  hs.eventtap.keyStroke(["cmd"], button === BACK ? "[" : "]")
-  return hs.eventtap.consume
-})?.start()
+    hs.eventtap.keyStroke(["cmd"], button === BACK ? "[" : "]")
+    return hs.eventtap.consume
+  })
+  ?.start()

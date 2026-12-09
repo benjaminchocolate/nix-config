@@ -34,6 +34,11 @@ Nix configuration for my Macs (nix-darwin) and Linux machines (NixOS). It uses t
 curl -fsSL https://raw.githubusercontent.com/benjaminchocolate/nix-config/main/bootstrap.sh | sh
 #+end_src
 
+* Formatting
+=nix fmt= formats every file with treefmt: alejandra for Nix, plus shfmt, just, biome, taplo, yamlfmt and keep-sorted. The pre-commit hook runs the same formatters, plus statix to lint Nix and gitleaks to block secrets.
+
+Looking into: [[https://github.com/astro/deadnix][deadnix]], to find unused Nix code. It isn't on yet, because it would flag the reset-to-default helpers in =modules/darwin/defaults.nix= that are kept for later.
+
 * Layout
 #+begin_src sh :results output verbatim :exports results
 git ls-files | tree --fromfile --dirsfirst --noreport
@@ -87,7 +92,8 @@ git ls-files | tree --fromfile --dirsfirst --noreport
 │   │   ├── darwin-configurations.nix
 │   │   ├── dev-shell.nix
 │   │   ├── nixos-rebuild.nix
-│   │   └── systems.nix
+│   │   ├── systems.nix
+│   │   └── treefmt.nix
 │   ├── home
 │   │   ├── fastfetch
 │   │   │   ├── default.nix
@@ -213,6 +219,8 @@ Inputs:
 ├───pyproject-nix: github:pyproject-nix/pyproject.nix/d43f0e7 (2026-11-04 19:34:40)
 │   └───nixpkgs follows input 'nixpkgs'
 ├───sops-nix: github:Mic92/sops-nix/c60841d (2026-12-05 02:04:25)
+│   └───nixpkgs follows input 'nixpkgs'
+├───treefmt-nix: github:numtide/treefmt-nix/a6b1779 (2026-12-07 21:22:59)
 │   └───nixpkgs follows input 'nixpkgs'
 └───uv2nix: github:pyproject-nix/uv2nix/c361746 (2026-10-29 11:19:21)
     ├───nixpkgs follows input 'nixpkgs'

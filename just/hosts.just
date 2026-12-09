@@ -26,15 +26,15 @@ check:
 
 # Apply a host's config and keep it: just switch cosmic-crisp
 switch host:
-    @just _{{host}} switch
+    @just _{{ host }} switch
 
 # Try a host's config without keeping it: just test honeycrisp
 test host:
-    @just _{{host}} test
+    @just _{{ host }} test
 
 # Go back to the previous generation: just rollback cosmic-crisp
 rollback host:
-    @just _{{host}} rollback
+    @just _{{ host }} rollback
 
 # Update flake.lock only. Nothing changes until you switch.
 update:
@@ -67,4 +67,4 @@ _gala action:
     {{ if action == "test" { "darwin-rebuild build --flake .#gala" } else { error("gala only supports test") } }}
 
 _cosmic-crisp action:
-    nix run .#nixos-rebuild -- {{ if action == "rollback" { "switch --rollback" } else { action } }} --no-reexec --flake .#cosmic-crisp --target-host {{server}} --build-host {{server}}
+    nix run .#nixos-rebuild -- {{ if action == "rollback" { "switch --rollback" } else { action } }} --no-reexec --flake .#cosmic-crisp --target-host {{ server }} --build-host {{ server }}
