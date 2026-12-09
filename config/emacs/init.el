@@ -435,8 +435,12 @@
              languagetool-server-stop)
   :custom
   (languagetool-java-arguments '("-Dfile.encoding=UTF-8"))
-  (languagetool-console-command "/opt/homebrew/opt/languagetool/libexec/languagetool-commandline.jar")
-  (languagetool-server-command "/opt/homebrew/opt/languagetool/libexec/languagetool-server.jar"))
+  :config
+  ;; Nix's package keeps the jars in share/, next to the bin/ that holds the command
+  (when-let* ((bin (executable-find "languagetool")))
+    (let ((share (expand-file-name "../share/" (file-name-directory (file-truename bin)))))
+      (setq languagetool-console-command (expand-file-name "languagetool-commandline.jar" share)
+            languagetool-server-command (expand-file-name "languagetool-server.jar" share)))))
 
 ;;; Org
 

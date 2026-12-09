@@ -8,12 +8,14 @@
     {
       nix-homebrew.taps."d12frosted/homebrew-emacs-plus" = inputs.homebrew-emacs-plus;
 
-      environment.systemPackages = [ pkgs.nixd ]; # eglot's Nix language server
+      environment.systemPackages = [
+        pkgs.jre # the languagetool package runs its jars with `java` from PATH, not this wrapper's JRE
+        pkgs.languagetool # init.el finds the jars through this command
+        pkgs.nixd # eglot's Nix language server
+      ];
 
       homebrew = {
         brews = [
-          "languagetool"
-
           # pdf-tools needs these to build epdfinfo:
           # "autoconf"
           # "automake"
