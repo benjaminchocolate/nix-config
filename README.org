@@ -107,7 +107,6 @@ git ls-files | tree --fromfile --dirsfirst --noreport
 │   │   ├── git.nix
 │   │   ├── mpv.nix
 │   │   ├── org-sync.nix
-│   │   ├── secrets.nix
 │   │   ├── sparkle.nix
 │   │   ├── ssh.nix
 │   │   └── tart.nix
@@ -147,8 +146,6 @@ git ls-files | tree --fromfile --dirsfirst --noreport
 │   └── shell.nix
 ├── pkgs
 │   └── update-readme.nix
-├── secrets
-│   └── cosmic-crisp.yaml
 ├── CLAUDE.md
 ├── LICENSE
 ├── NOTICE

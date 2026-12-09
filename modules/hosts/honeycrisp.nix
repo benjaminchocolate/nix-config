@@ -41,7 +41,6 @@
         neovim
         org-sync
         packages
-        secrets
         shell
         sparkle
         ssh

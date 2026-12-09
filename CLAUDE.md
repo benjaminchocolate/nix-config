@@ -29,7 +29,7 @@ Nix configuration for my Macs (nix-darwin) and Linux machines (NixOS) on Determi
 
 - **Never leave a machine in a state that I must fix.** I can leave the chat at any moment. Anything that changes a running system (switch, test, rollback, upgrade, sudo, brew, ssh, tart) needs my explicit yes for that specific run. `.claude/settings.json` enforces this with "ask" rules. Do not try to work around them.
 - Before you propose SSH, firewall, network or user changes on cosmic-crisp, think about lockout. If a change can lock me out, say how I get back in.
-- Secrets are encrypted with sops (`secrets/`, keys in `.sops.yaml`). You cannot decrypt them, and you must never write plaintext secrets into the repo. To add a secret, tell me what to put in the file and reference it with `config.sops.secrets.<name>`.
+- Secrets are encrypted with sops in the private `nix-secrets` repo (the `nix-secrets` flake input), not in this repo. You cannot decrypt them, and you must never write plaintext secrets into the repo. To add a secret, tell me what to put in the file and reference it with `config.sops.secrets.<name>`.
 - Do not hand-edit the `#+RESULTS:` blocks in `README.org`. The pre-commit hook regenerates them.
 - Pre-commit runs gitleaks, statix and treefmt (alejandra for Nix, plus shfmt, just, biome, taplo, yamlfmt and keep-sorted). Format everything with `nix fmt`. To keep a new list sorted, copy the keep-sorted marker comments from an existing list.
 - Comments explain *why*, briefly, as in the existing files.
