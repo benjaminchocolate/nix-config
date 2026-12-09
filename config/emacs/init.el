@@ -358,7 +358,10 @@
   :config
   ;; Eglot's defaults lack these two.
   (add-to-list 'eglot-server-programs '(nix-ts-mode . ("nixd")))
-  (add-to-list 'eglot-server-programs '(typst-ts-mode . ("tinymist"))))
+  (add-to-list 'eglot-server-programs '(typst-ts-mode . ("tinymist")))
+  ;; nixd defaults to nixfmt; match `nix fmt' instead.
+  (setq-default eglot-workspace-configuration
+                '(:nixd (:formatting (:command ["alejandra"])))))
 
 (use-package devdocs
   :bind ("C-h D" . devdocs-lookup))
