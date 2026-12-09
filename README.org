@@ -92,6 +92,7 @@ git ls-files | tree --fromfile --dirsfirst --noreport
 │   │   ├── fastfetch
 │   │   │   ├── default.nix
 │   │   │   └── logo.png
+│   │   ├── aicommit2.nix
 │   │   ├── base.nix
 │   │   ├── direnv.nix
 │   │   ├── dotfiles.nix
@@ -139,7 +140,6 @@ git ls-files | tree --fromfile --dirsfirst --noreport
 │   ├── nix.nix
 │   └── shell.nix
 ├── pkgs
-│   ├── commit-msg-review.nix
 │   └── update-readme.nix
 ├── secrets
 │   └── cosmic-crisp.yaml
@@ -160,6 +160,9 @@ nix flake metadata 2>/dev/null | perl -pe 's/\e\[[0-9;]*m//g' | sed -n '/^Inputs
 #+RESULTS:
 #+begin_example
 Inputs:
+├───aicommit2: github:tak-bro/aicommit2/ecd3269 (2026-10-28 07:19:17)
+│   ├───flake-parts follows input 'flake-parts'
+│   └───nixpkgs: github:NixOS/nixpkgs/7fd36ee (2025-07-25 07:48:04)
 ├───canvas-mcp: github:vishalsachdev/canvas-mcp/4c70501 (2026-12-08 15:13:47)
 ├───copyparty: github:9001/copyparty/c619653 (2026-12-06 14:14:25)
 │   ├───flake-utils: github:numtide/flake-utils/93a2b84 (2023-03-15 17:33:47)

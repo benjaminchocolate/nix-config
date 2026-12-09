@@ -40,6 +40,11 @@
       flake = false;
     };
 
+    # Not following nixpkgs: its package needs the pnpm.configHook that unstable removed
+    aicommit2 = {
+      url = "github:tak-bro/aicommit2";
+      inputs.flake-parts.follows = "flake-parts";
+    };
     copyparty = {
       url = "github:9001/copyparty";
       inputs.nixpkgs.follows = "nixpkgs-stable";

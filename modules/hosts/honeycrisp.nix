@@ -25,6 +25,7 @@
 
       home-manager.users.${user} = {
         imports = with inputs.self.modules.homeManager; [
+          aicommit2
           base
           claude-code
           direnv
