@@ -1,7 +1,13 @@
 {
   flake.modules.homeManager.claude-code =
-    { config, ... }:
+    { config, lib, ... }:
     {
+      # The desktop app and Claude Code hardcode ~/.claude/state for Remote Control
+      # and ignore CLAUDE_CONFIG_DIR, so clear it on every switch.
+      home.activation.removeDotClaude = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        run rm -rf "$HOME/.claude"
+      '';
+
       programs.claude-code = {
         enable = true;
         configDir = "${config.xdg.configHome}/claude";
