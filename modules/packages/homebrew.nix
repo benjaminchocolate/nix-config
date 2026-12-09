@@ -25,6 +25,8 @@
           extraEnv.XDG_CONFIG_HOME = "${home}/.config"; # brew reads its trust list from here
         };
 
+        # add claude repo cleanup
+
         brews = [
           # "mole"
 
@@ -73,9 +75,12 @@
           "obs"
           #"solidcraft"
           "surge-xt"
-          "syntax-highlight"
+          "ob-xf"
+          #"syntax-highlight"
           "tone3000"
           #"y3owk1n/tap/neru"
+
+          "ungoogled-chromium"
 
           # Disabled
           #"benjaminchocolate/tap/matlab-package-manager"
@@ -91,15 +96,21 @@
 
         # Not pinned: the App Store always installs the latest version
         masApps = {
-          Copilot = 1447330651;
-          CSE = 6445840140;
-          "Microsoft Excel" = 462058435;
-          "Microsoft Word" = 462054704;
+          #Copilot = 1447330651;
+          #CSE = 6445840140;
+          #"Microsoft Excel" = 462058435;
+          #"Microsoft Word" = 462054704;
           #ScreenZen = 1541027222;
           #"SingleFile for Safari" = 6444322545;
           #Stremio = 6741710156; # This could fail
-          wBlock = 6746388723;
+          #wBlock = 6746388723;
           #Xcode = 497799835;
+          Copilot = 1447330651;
+          CSE = 6445840140;
+          Looq = 6760281430;
+          "Microsoft Excel" = 462058435;
+          "Microsoft Word" = 462054704;
+          wBlock = 6746388723;
         };
       };
     };
