@@ -117,6 +117,7 @@ git ls-files | tree --fromfile --dirsfirst --noreport
 │   ├── packages
 │   │   ├── claude-code.nix
 │   │   ├── cli.nix
+│   │   ├── container.nix
 │   │   ├── dev.nix
 │   │   ├── documents.nix
 │   │   ├── fonts.nix
