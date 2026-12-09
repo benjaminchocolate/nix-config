@@ -81,7 +81,7 @@ Done. Open Ghostty (this window has the old PATH), then by hand, in this order:
      git -C ~/Developer/org config --bool branch.main.sync true
      git -C ~/Developer/org config --bool branch.main.syncNewFiles true
   3. Put the sops age key from your password manager in the Keychain:
-       security add-generic-password -a "$USER" -s sops-age-key -w
+       security add-generic-password -a "$USER" -s sops-age-key -l "SOPS Age Key" -w
   4. gh auth login
   5. System Settings > Privacy & Security: allow the Karabiner extension, then
      Accessibility and Input Monitoring for Hammerspoon 2, Karabiner and Mos.
