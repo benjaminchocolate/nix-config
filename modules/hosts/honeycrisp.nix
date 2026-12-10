@@ -16,6 +16,8 @@
       home-manager
       homebrew
       login-items
+      motu-m-series
+      music-production
       nix
       nix-homebrew
       rex
@@ -38,6 +40,7 @@
         # ghostty
         git
         mpv
+        music-production
         neovim
         org-sync
         packages

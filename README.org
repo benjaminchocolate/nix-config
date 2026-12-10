@@ -86,6 +86,7 @@ git ls-files | tree --fromfile --dirsfirst --noreport
 │   │   ├── home-manager.nix
 │   │   ├── homebrew-dev.nix
 │   │   ├── login-items.nix
+│   │   ├── motu-m-series.nix
 │   │   ├── nix-homebrew.nix
 │   │   └── security.nix
 │   ├── flake
@@ -141,6 +142,7 @@ git ls-files | tree --fromfile --dirsfirst --noreport
 │   │   ├── org-mcp.nix
 │   │   ├── rsshub.nix
 │   │   └── uptermd.nix
+│   ├── music-production.nix
 │   ├── neovim.nix
 │   ├── nix.nix
 │   └── shell.nix

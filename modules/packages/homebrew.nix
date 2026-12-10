@@ -25,66 +25,23 @@
 
       brews = [
         # keep-sorted start sticky_comments=no case=no by_regex=['\w.*']
-        # "cmake"
-        # "llvm"
-        # "mole"
-        # "opencode"
-        # "pi-coding-agent"
-        # "zig@0.17"
-        # "zls"
-        # "zsh"
         # keep-sorted end
-
-        # From Nix instead
-        # "cloudflare-wrangler"
-        # "pandoc"
       ];
 
       casks = [
         # keep-sorted start sticky_comments=no case=no by_regex=['\w.*']
-        # "affinity"
-        # "anki"
-        # "antconc"
-        # "audacity"
-        # "beeper"
-        "benjaminchocolate/tap/carla-app"
         # "benjaminchocolate/tap/matlab-package-manager"
         # "benjaminchocolate/tap/matlab@2026b"
         "benjaminchocolate/tap/mpv-app"
-        "bitwig-studio"
-        "blackhole-2ch"
-        # "blender"
         "claude"
-        # "claude-code"
-        # "freecad"
-        # "ghostty"
-        # "github"
         "hammerspoon/tap/hammerspoon2"
         "karabiner-elements"
-        # "kdenlive"
-        # "kicad"
-        # "ltspice"
         "lulu"
         "mattt/tap/imcp"
-        # "mixxx"
-        # "moonlight"
         "mos"
-        "motu-m-series"
         "netnewswire"
-        "ob-xf"
         "obs"
-        "reaper"
-        # "solidcraft"
-        "surge-xt"
-        # "syntax-highlight"
-        "tdr-nova"
-        "tone3000"
-        # "touchdesigner"
         "ungoogled-chromium"
-        # "valhalla-supermassive"
-        # "wireshark-app"
-        # "y3owk1n/tap/neru"
-        "youlean-loudness-meter"
         # keep-sorted end
       ];
 
