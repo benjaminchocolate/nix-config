@@ -36,7 +36,7 @@
         "claude"
         "hammerspoon/tap/hammerspoon2"
         "karabiner-elements"
-        "lulu"
+        #"lulu"
         "mattt/tap/imcp"
         "mos"
         "netnewswire"
@@ -54,6 +54,7 @@
         "Microsoft Excel" = 462058435;
         "Microsoft Word" = 462054704;
         # ScreenZen = 1541027222;
+        "SingleFile for Safari" = 6444322545;
         # "SingleFile for Safari" = 6444322545;
         # Stremio = 6741710156;
         wBlock = 6746388723;
