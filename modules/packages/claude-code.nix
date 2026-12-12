@@ -22,6 +22,8 @@
         };
         # Temporary: classic renderer until fullscreen scrolling works for me
         tui = "default";
+        # Built-in style; the value must match the name's letter case
+        outputStyle = "Concise";
       };
     };
   };
