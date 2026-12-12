@@ -73,10 +73,6 @@ git ls-files | tree --fromfile --dirsfirst --noreport
 │   │       └── Clear Light
 │   └── starship
 │       └── plain-text-symbols.toml
-├── just
-│   ├── gala.just
-│   ├── hosts.just
-│   └── mac.just
 ├── modules
 │   ├── darwin
 │   │   ├── defaults.nix
